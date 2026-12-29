@@ -5,17 +5,5 @@ export default defineConfig({
     server: {
       entry: "server",
     },
-
-    prerender: {
-      enabled: true,
-      autoSubfolderIndex: true,
-      autoStaticPathsDiscovery: true,
-      crawlLinks: true,
-      failOnError: true,
-    },
-  },
-
-  nitro: {
-    preset: "static",
   },
 });
