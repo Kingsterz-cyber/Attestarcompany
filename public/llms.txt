@@ -1,0 +1,13 @@
+# Attestar Company Limited
+
+Attestar Company Limited is a generator spare parts shop in Rwanda. The website lists generator filters, engine oils, starter batteries, fuel hoses, other components and selected generators. Customers can enquire about parts, technical support and generator repair training. Prices and availability must be confirmed with Attestar.
+
+## Website
+- [Home](https://attestar-company.onrender.com/)
+- [Product catalogue](https://attestar-company.onrender.com/products)
+- [Filter lookup](https://attestar-company.onrender.com/filter-lookup)
+- [Services](https://attestar-company.onrender.com/services)
+- [Training](https://attestar-company.onrender.com/training)
+- [About](https://attestar-company.onrender.com/about)
+- [Contact](https://attestar-company.onrender.com/contact)
+- [Sitemap](https://attestar-company.onrender.com/sitemap.xml)
