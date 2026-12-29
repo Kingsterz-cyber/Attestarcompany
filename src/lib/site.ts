@@ -2,7 +2,7 @@ export const companyName = "Attestar";
 export const companyDescriptor = "ENGINEERING";
 export const legalCompanyName = "Attestar Company Limited";
 export const businessDescription = "Attestar Company Limited is a generator spare parts shop in Rwanda offering generator filters, engine oils, starter batteries, fuel hoses and other components, with technical support and generator repair training enquiries.";
-export const productionOrigin = "https://attestar-company.onrender.com";
+export const productionOrigin = "https://attestarcompany.vercel.app";
 
 // Self-referencing paths stay correct when the app receives its public domain.
 export function canonicalPath(path: string) {
