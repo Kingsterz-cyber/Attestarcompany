@@ -37,7 +37,7 @@ export function HomeHero() {
       <img
         className="ax-hero-photo"
         src="/images/attestar-hero-generator.jpeg"
-        alt="Industrial diesel generator in a dramatically lit studio"
+        alt="Industrial diesel generator representing Attestar's generator parts and technical services"
         width={1344}
         height={756}
         fetchPriority="high"
@@ -52,8 +52,9 @@ export function HomeHero() {
           <span>Expertise in Rwanda</span>
         </h1>
         <p className="ax-hero-lead">
-          Attestar Company Limited connects generator owners and technicians in Rwanda with
-          spare parts, electromechanical support and practical technical training enquiries.
+           Attestar Company Limited supplies generator spare parts in Rwanda,
+           with technical services, filter identification support and practical
+            generator repair training enquiries for technicians and equipment owners.
         </p>
         <div className="ax-hero-actions">
           <Link to="/products" className="ax-btn ax-btn-teal">
@@ -224,7 +225,7 @@ export function TechnicalExpertise() {
       <div className="container">
         <div className="ax-center-head">
           <span className="ax-overline">Technical expertise</span>
-          <h2 id="expertise-title">Technical Support Beyond the Parts.</h2>
+          <h2 id="expertise-title">Generator Maintenance, Repair & Technical Services</h2>
           <p>
             From generator maintenance and repair to technical troubleshooting, Attestar provides
             support for customers who depend on reliable power equipment.
