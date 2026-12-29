@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Attestar Company Limited | Generator Spare Parts in Rwanda",
-      "Attestar Company Limited is a generator spare parts shop in Rwanda. Browse filters, engine oils, starter batteries and components, and enquire about training.",
+      "Shop generator spare parts in Rwanda at Attestar Company Limited. Explore filters, engine oils, batteries, technical services and generator repair training.",
       "/",
       { fullTitle: true, image: "/images/seo-home.jpg" },
     ),
