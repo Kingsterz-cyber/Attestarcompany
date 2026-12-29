@@ -1,6 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft, Info } from "lucide-react";
-import { products, categoryName } from "../lib/catalog";
+import {
+  products,
+  categoryName,
+  productImageAlt,
+  productSeoTitle,
+  productSeoDescription,
+} from "../lib/catalog";
 import { ProductPrice, ProductOrderControls } from "../components/order-experience";
 import { ProductCard } from "../components/product-card";
 import { breadcrumbData, jsonLd, pageHead, publicUrl } from "../lib/site";
@@ -21,16 +27,15 @@ export const Route = createFileRoute("/products_/$id")({
       );
     const p = loaderData;
     const path = `/products/${p.id}`;
-    const identifier = p.part || p.id;
-    const description = `${p.name}${p.part ? ` (${p.part})` : ` (catalogue reference ${p.id})`} — ${p.summary || categoryName(p.category)}. Ask Attestar in Rwanda to confirm specifications, fitment, price and availability.`;
-    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, {
+    const description = productSeoDescription(p);
+    const head = pageHead(productSeoTitle(p), description, path, {
       type: "product",
-      image: `/images/seo-${p.id}.jpg`,
+      image: p.image,
     });
     return {
       ...head,
       scripts: [
-        jsonLd(breadcrumbData(path, `${p.name} ${identifier}`, true)),
+        jsonLd(breadcrumbData(path, p.name, true)),
         jsonLd({
           "@context": "https://schema.org",
           "@type": "Product",
@@ -41,7 +46,7 @@ export const Route = createFileRoute("/products_/$id")({
           category: categoryName(p.category),
           ...(p.part ? { sku: p.part } : {}),
           ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
-          // Indicative/demo prices and unconfirmed availability are not offers.
+          // Demo, indicative and reference prices are not confirmed offers.
         }),
       ],
     };
@@ -49,9 +54,7 @@ export const Route = createFileRoute("/products_/$id")({
   notFoundComponent: () => (
     <div className="container empty-state">
       <h1>Component not found.</h1>
-      <Link to="/products" className="text-link">
-        Return to the catalogue
-      </Link>
+      <Link to="/products" className="text-link">Return to the catalogue</Link>
     </div>
   ),
   errorComponent: () => (
@@ -65,7 +68,6 @@ export const Route = createFileRoute("/products_/$id")({
 
 function ProductDetail() {
   const p = Route.useLoaderData();
-
   const related = products.filter((r) => r.category === p.category && r.id !== p.id).slice(0, 4);
   return (
     <div className="container detail-page">
@@ -76,7 +78,7 @@ function ProductDetail() {
         <div className="detail-image">
           <img
             src={p.image}
-            alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`}
+            alt={productImageAlt(p)}
             width={650}
             height={550}
             fetchPriority="high"
@@ -93,22 +95,10 @@ function ProductDetail() {
           </div>
           <ProductOrderControls product={p} />
           <dl>
-            <div>
-              <dt>Category</dt>
-              <dd>{categoryName(p.category)}</dd>
-            </div>
-            <div>
-              <dt>Brand</dt>
-              <dd>{p.brand || "To be confirmed"}</dd>
-            </div>
-            <div>
-              <dt>Part number</dt>
-              <dd>{p.part || "To be confirmed"}</dd>
-            </div>
-            <div>
-              <dt>Availability</dt>
-              <dd>Confirm on WhatsApp</dd>
-            </div>
+            <div><dt>Category</dt><dd>{categoryName(p.category)}</dd></div>
+            <div><dt>Brand</dt><dd>{p.brand || "To be confirmed"}</dd></div>
+            <div><dt>Part number</dt><dd>{p.part || "To be confirmed"}</dd></div>
+            <div><dt>Availability</dt><dd>Confirm on WhatsApp</dd></div>
           </dl>
           <div className="detail-notice">
             <Info size={20} />
@@ -134,9 +124,7 @@ function ProductDetail() {
         <span className="eyebrow">CONTINUE EXPLORING</span>
         <h2>Related components.</h2>
         <div className="product-grid featured-grid">
-          {related.map((r) => (
-            <ProductCard key={r.id} product={r} />
-          ))}
+          {related.map((r) => <ProductCard key={r.id} product={r} />)}
         </div>
         {!related.length && <p>Browse the full catalogue for more component categories.</p>}
       </section>
