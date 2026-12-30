@@ -39,6 +39,19 @@ function isCompactViewport(): boolean {
   return typeof window !== "undefined" && window.innerWidth < 768;
 }
 
+/**
+ * True when the element sits inside the viewport on the current layout pass.
+ * Uses the same 8% bottom inset as the observer's rootMargin so an element
+ * plays immediately on arrival instead of waiting one observer tick while
+ * hidden.
+ */
+function isInViewport(element: Element): boolean {
+  if (typeof window === "undefined") return false;
+  const rect = element.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) return false;
+  return rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+}
+
 /** Removes the pre-hydration guard that keeps hero elements hidden until their first frame. */
 export function clearMotionGuard() {
   if (typeof document !== "undefined") {
@@ -153,7 +166,7 @@ function getRevealObserver(): IntersectionObserver | null {
         run?.();
       }
     },
-    { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" },
   );
   return revealObserver;
 }
@@ -190,6 +203,7 @@ function playReveal(element: HTMLElement) {
   const variant = (element.dataset["reveal"] || "up") as RevealVariant;
   const compact = isCompactViewport();
   const delay = resolveDelay(element);
+  delete element.dataset["revealPending"];
   element.dataset["attRevealed"] = "true";
 
   play(element, revealFrames(variant, compact), {
@@ -215,31 +229,35 @@ function playReveal(element: HTMLElement) {
 
 /**
  * Registers every `[data-reveal]` element inside `root` with the shared observer.
- * Elements inside the hero sections animate immediately so the opening sequence
- * runs in the same frame the page becomes interactive.
+ * Elements already inside the viewport (heroes, intros, above-the-fold content)
+ * play right away in the same layout pass, so their entrance starts before the
+ * first paint. Everything else is hidden with `data-reveal-pending` until the
+ * observer starts its animation, so text never flashes before its reveal.
  */
 export function scanReveals(root: ParentNode) {
   if (prefersReducedMotion()) {
     clearMotionGuard();
     return;
   }
+  const observer = getRevealObserver();
   const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
   for (const element of targets) {
     if (watched.has(element) || element.dataset["attRevealed"] === "true") continue;
     if (element.closest("[hidden]")) continue;
     watched.add(element);
-    if (element.closest(".ax-hero, .att-page-hero")) {
+    if (!observer || isInViewport(element)) {
       playReveal(element);
     } else {
+      element.dataset["revealPending"] = "true";
       observeOnce(element, () => playReveal(element));
     }
   }
-  const containsHero =
+  const guardSelector = ".ax-hero, .att-page-hero, .page-intro";
+  const containsGuarded =
     root instanceof Element
-      ? root.matches(".ax-hero, .att-page-hero") ||
-        Boolean(root.querySelector(".ax-hero, .att-page-hero"))
-      : Boolean(document.querySelector(".ax-hero, .att-page-hero"));
-  if (containsHero) clearMotionGuard();
+      ? root.matches(guardSelector) || Boolean(root.querySelector(guardSelector))
+      : Boolean(document.querySelector(guardSelector));
+  if (containsGuarded) clearMotionGuard();
 }
 
 export function useRevealOnScroll(
@@ -452,7 +470,7 @@ export function usePageMotion(pathname: string, mainRef: RefObject<HTMLElement |
     clearMotionGuard();
   }, [pathname]);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (firstPath.current === null) {
       firstPath.current = pathname;
       return;
