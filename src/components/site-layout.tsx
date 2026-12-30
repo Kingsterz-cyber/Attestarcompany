@@ -63,10 +63,19 @@ export function Header() {
     };
   }, [open]);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
+    // Visual state only: reading the scroll offset and toggling a class never moves the page.
+    const update = () => {
+      const next = window.scrollY > 24;
+      setScrolled((current) => (current === next ? current : next));
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    // Re-sync after reload restoration and bfcache restores, which can change scrollY silently.
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("pageshow", update);
+    };
   }, []);
 
   return (

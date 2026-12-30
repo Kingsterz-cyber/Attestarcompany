@@ -82,7 +82,7 @@ function FilterLookup() {
             onSubmit={(event) => {
               event.preventDefault();
               const next = value.trim();
-              navigate({ to: ".", search: next ? { q: next } : {} });
+              navigate({ to: ".", search: next ? { q: next } : {}, resetScroll: false });
             }}
           >
             <label className="ax-filter-input">
