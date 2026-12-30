@@ -139,6 +139,7 @@ function Products() {
                     q: e.target.value || undefined,
                   }),
                   replace: true,
+                  resetScroll: false,
                 })
               }
             />
@@ -153,6 +154,7 @@ function Products() {
                       ...prev,
                       q: undefined,
                     }),
+                    resetScroll: false,
                   })
                 }
               >
@@ -186,6 +188,7 @@ function Products() {
                     ...prev,
                     sort: e.target.value,
                   }),
+                  resetScroll: false,
                 })
               }
             >
@@ -231,6 +234,7 @@ function Products() {
                         ...prev,
                         category: undefined,
                       }),
+                      resetScroll: false,
                     })
                   }
                 />
@@ -252,6 +256,7 @@ function Products() {
                           ...prev,
                           category: c.id,
                         }),
+                        resetScroll: false,
                       })
                     }
                   />
@@ -279,6 +284,7 @@ function Products() {
                       ...prev,
                       brand: e.target.value || undefined,
                     }),
+                    resetScroll: false,
                   })
                 }
               >

@@ -3730,7 +3730,10 @@ h2 em,
   background: var(--glass-bg);
 }
 
-/* Centered frosted navigation that stays available throughout long pages. */
+/* Centered graphite navigation that stays readable at every scroll position.
+   Both states share one opaque graphite surface at a fixed height; scrolling only
+   firms up the hairline border and shadow, so the bar never flashes transparent,
+   never changes layout, and never touches the visitor's scroll position. */
 .site-header {
   position: sticky;
   z-index: 50;
@@ -3751,28 +3754,22 @@ h2 em,
   height: 68px;
   margin: 0;
   padding-inline: 24px;
-  border: 1px solid var(--glass-dark-border);
+  border: 1px solid color-mix(in oklab, var(--ivory) 14%, transparent);
   border-radius: 999px;
-  background: oklch(0.2 0.024 250 / 0.55);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 12px 36px -8px oklch(0.05 0.01 255 / 0.45);
+  background: color-mix(in oklab, var(--graphite) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 10px 26px -12px oklch(0.05 0.01 255 / 0.4);
   transition:
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
-.site-header.on-home:not(.is-scrolled) .header-inner {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.site-header.on-home.is-scrolled .header-inner {
-  border-color: var(--glass-dark-border);
-  background: oklch(0.18 0.02 245 / 0.96);
-  box-shadow: 0 12px 36px -8px oklch(0.05 0.01 255 / 0.38);
+.site-header.is-scrolled .header-inner {
+  border-color: color-mix(in oklab, var(--ivory) 20%, transparent);
+  background: var(--graphite);
+  box-shadow: 0 14px 32px -12px oklch(0.05 0.01 255 / 0.5);
 }
 
 .theme-toggle {

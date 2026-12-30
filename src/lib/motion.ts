@@ -428,10 +428,14 @@ export function usePageMotion(pathname: string, mainRef: RefObject<HTMLElement |
   const firstPath = useRef<string | null>(null);
 
   useEffect(() => {
+    // Write the progress variable on the bar itself so scrolling never invalidates
+    // styles for the whole document (the root element carries :has() header rules).
+    const bar = document.querySelector<HTMLElement>(".att-scroll-progress");
+    if (!bar) return;
     const updateProgress = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
-      document.documentElement.style.setProperty("--att-scroll-progress", `${progress}%`);
+      bar.style.setProperty("--att-scroll-progress", `${progress}%`);
     };
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
