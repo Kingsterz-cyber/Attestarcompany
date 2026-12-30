@@ -6,8 +6,7 @@ export default defineConfig({
       entry: "server",
     },
   },
-  // ...your existing plugins or settings
   server: {
-    allowedHosts: ['sb-5ohamq97difa.vercel.run']
+    allowedHosts: [".vercel.run"], // Allows this host and future sandbox subdomains
   },
 });
