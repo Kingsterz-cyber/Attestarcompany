@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X, ArrowRight, Zap } from "lucide-react";
 import { companyName, companyDescriptor } from "../lib/site";
 import { generalWhatsAppUrl, whatsappDisplay } from "../lib/whatsapp";
@@ -45,10 +45,25 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuScrollRef = useRef(0);
   const path = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => setReady(true), []);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus({ preventScroll: true });
+      window.scrollTo(0, menuScrollRef.current);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
     update();
@@ -69,8 +84,13 @@ export function Header() {
             <Link
               key={n.label}
               to={n.to}
-              {...("hash" in n ? { hash: n.hash } : {})}
-              className={(path === n.to || (n.to === "/products" && (path.startsWith("/products/") || path === "/filter-lookup"))) ? "active" : ""}
+              className={
+                path === n.to ||
+                (n.to === "/products" &&
+                  (path.startsWith("/products/") || path === "/filter-lookup"))
+                  ? "active"
+                  : ""
+              }
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
@@ -85,11 +105,20 @@ export function Header() {
           </span>
         </Link>
         <button
+          ref={menuButtonRef}
           className="menu-toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            if (open) {
+              setOpen(false);
+              window.scrollTo(0, menuScrollRef.current);
+            } else {
+              menuScrollRef.current = window.scrollY;
+              setOpen(true);
+            }
+          }}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>

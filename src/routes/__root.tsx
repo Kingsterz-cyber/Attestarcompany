@@ -8,7 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { usePageMotion } from "../lib/motion";
 
 import { OrderProvider } from "../components/order-experience";
 import { Header, Footer } from "../components/site-layout";
@@ -171,6 +173,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const mainRef = useRef<HTMLElement>(null);
+  usePageMotion(pathname, mainRef);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -179,8 +184,9 @@ function RootComponent() {
           Skip to content
         </a>
         <div id="top">
+          <div className="att-scroll-progress" aria-hidden="true" />
           <Header />
-          <main id="main-content">
+          <main id="main-content" ref={mainRef} className="att-route-enter">
             <Outlet />
           </main>
           <Footer />

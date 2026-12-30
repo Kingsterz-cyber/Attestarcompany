@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageIntro } from "../components/page-intro";
-import { ClosingCTA } from "../components/site-layout";
-import { ServicesGrid } from "../components/services-grid";
+import { ServicesExperience } from "../components/services-experience";
 import { pageHead } from "../lib/site";
+import "../styles/services-training.css";
 
 export const Route = createFileRoute("/services")({
   head: () =>
     pageHead(
-      "Generator Repair & Maintenance in Rwanda",
-      "Discuss generator repair, maintenance, filter changes, ATS panels, alternator work and fault diagnosis with Attestar in Rwanda. Confirm scope and scheduling.",
+      "Generator Technical Services in Rwanda",
+      "Enquire about generator repair, maintenance, electrical systems and troubleshooting in Rwanda. Discuss the equipment, service scope and availability with Attestar.",
       "/services",
       { breadcrumb: "Generator services" },
     ),
@@ -16,21 +15,5 @@ export const Route = createFileRoute("/services")({
 });
 
 function Services() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="ENGINEERING IN ACTION"
-        title={
-          <>
-            Generator Repair
-            <br />
-            <span>& Maintenance.</span>
-          </>
-        }
-        description="Choose a service area and tell us about your equipment. Scope, suitability and scheduling are confirmed before work begins."
-      />
-      <ServicesGrid />
-      <ClosingCTA />
-    </>
-  );
+  return <ServicesExperience />;
 }
