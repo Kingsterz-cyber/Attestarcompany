@@ -6,4 +6,8 @@ export default defineConfig({
       entry: "server",
     },
   },
+  // ...your existing plugins or settings
+  server: {
+    allowedHosts: ['sb-5ohamq97difa.vercel.run']
+  },
 });
