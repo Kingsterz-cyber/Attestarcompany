@@ -46,7 +46,6 @@ export function Header() {
   const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuScrollRef = useRef(0);
   const path = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => setReady(true), []);
@@ -57,7 +56,6 @@ export function Header() {
       if (event.key !== "Escape") return;
       setOpen(false);
       menuButtonRef.current?.focus({ preventScroll: true });
-      window.scrollTo(0, menuScrollRef.current);
     };
     document.addEventListener("keydown", closeOnEscape);
     return () => {
@@ -113,9 +111,7 @@ export function Header() {
           onClick={() => {
             if (open) {
               setOpen(false);
-              window.scrollTo(0, menuScrollRef.current);
             } else {
-              menuScrollRef.current = window.scrollY;
               setOpen(true);
             }
           }}

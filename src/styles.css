@@ -6660,3 +6660,78 @@ html.dark .view-all-components {
 .catalogue-grid .product-card .order-control-row { flex-wrap: wrap; }
 @media (min-width: 1200px) { .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .catalogue-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Shared premium motion system */
+:root { --att-ease: cubic-bezier(0.22, 1, 0.36, 1); --att-delay: 0ms; }
+.att-scroll-progress { position: fixed; top: 0; left: 0; z-index: 100; width: var(--att-scroll-progress, 0%); height: 2px; background: var(--primary); pointer-events: none; }
+.att-route-enter { isolation: isolate; }
+.att-reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--att-ease) var(--att-delay), transform 600ms var(--att-ease) var(--att-delay); will-change: opacity, transform; }
+.att-reveal.is-visible { opacity: 1; transform: translateY(0); will-change: auto; }
+.att-reveal[data-att-direction="left"] { transform: translateX(-18px); }
+.att-reveal[data-att-direction="right"] { transform: translateX(18px); }
+.att-reveal[data-att-direction="left"].is-visible,
+.att-reveal[data-att-direction="right"].is-visible { transform: translateX(0); }
+
+.button, .ax-btn, a[class*="button"] { transition: transform 150ms var(--att-ease), background-color 250ms ease, border-color 250ms ease, color 250ms ease, box-shadow 250ms ease; }
+.button:not(:disabled):hover, .ax-btn:not(:disabled):hover, a[class*="button"]:hover { transform: translateY(-2px); }
+.button:not(:disabled):active, .ax-btn:not(:disabled):active, a[class*="button"]:active { transform: scale(.98); }
+.button:disabled, .ax-btn:disabled { cursor: not-allowed; }
+.button:focus-visible, .ax-btn:focus-visible, a[class*="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid color-mix(in oklch, var(--primary) 72%, white); outline-offset: 3px; }
+
+.product-card, .ax-service-card, .ax-training-card, .ax-why-card, .att-service-card, .att-pathway-card, .service-card, .social-proof-card, .ax-ref-card { transition: transform 250ms var(--att-ease), border-color 250ms ease, box-shadow 250ms var(--att-ease), background-color 250ms ease; }
+.product-card:hover, .ax-service-card:hover, .ax-training-card:hover, .ax-why-card:hover, .att-service-card:hover, .att-pathway-card:hover, .service-card:hover, .social-proof-card:hover, .ax-ref-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(16, 43, 53, .10); }
+.product-card img, .product-image img { transition: transform 450ms var(--att-ease); }
+.product-card:hover img, .product-image:hover img { transform: scale(1.035); }
+.product-card .image-arrow, .text-link svg, .button svg, .ax-btn svg { transition: transform 200ms var(--att-ease), background-color 200ms ease; }
+.product-card:hover .image-arrow { transform: translate(2px, -2px); }
+.text-link:hover svg, .button:hover svg, .ax-btn:hover svg { transform: translateX(3px); }
+
+.desktop-nav a { position: relative; }
+.desktop-nav a::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: -7px; height: 2px; background: var(--primary); transition: left 250ms var(--att-ease), right 250ms var(--att-ease); }
+.desktop-nav a.active::after { left: 12%; right: 12%; }
+.desktop-nav a:hover::after { left: 0; right: 0; }
+.mobile-nav { animation: att-mobile-menu-in 220ms var(--att-ease) both; }
+.mobile-nav > a:not(.button) { animation: att-mobile-link-in 260ms var(--att-ease) both; }
+.mobile-nav > a:nth-child(2) { animation-delay: 35ms; }
+.mobile-nav > a:nth-child(3) { animation-delay: 70ms; }
+.mobile-nav > a:nth-child(4) { animation-delay: 105ms; }
+.mobile-nav > a:nth-child(5) { animation-delay: 140ms; }
+.mobile-nav > a:nth-child(6) { animation-delay: 175ms; }
+.menu-toggle svg { transition: transform 200ms var(--att-ease); }
+.menu-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+.ax-hero-ready .ax-kicker { animation: att-hero-copy-in 500ms 80ms var(--att-ease) both; }
+.ax-hero-ready .ax-hero-title span, .ax-hero-ready .ax-hero-title em { animation: att-hero-copy-in 700ms 180ms var(--att-ease) both; }
+.ax-hero-ready .ax-hero-title em { animation-delay: 250ms; }
+.ax-hero-ready .ax-hero-title span:last-child { animation-delay: 320ms; }
+.ax-hero-ready .ax-hero-lead { animation: att-hero-copy-in 650ms 430ms var(--att-ease) both; }
+.ax-hero-ready .ax-hero-actions { animation: att-hero-copy-in 600ms 520ms var(--att-ease) both; }
+.ax-hero-ready .att-hero-sequence-image { animation: att-hero-image-in 900ms 120ms var(--att-ease) both; }
+.ax-hero-photo { object-fit: cover; }
+.ax-hero-ready .ax-hero-shade { animation: att-hero-shade-in 900ms var(--att-ease) both; }
+
+@keyframes att-mobile-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes att-mobile-link-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes att-hero-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes att-hero-image-in { from { opacity: .65; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes att-hero-shade-in { from { opacity: .35; } to { opacity: 1; } }
+
+.catalogue-results { animation: att-results-in 220ms var(--att-ease) both; }
+@keyframes att-results-in { from { opacity: .55; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.catalogue-search:focus-within, .ax-filter-input:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent); }
+.quantity-button, .order-controls button, .add-to-order { transition: transform 150ms var(--att-ease), background-color 200ms ease, border-color 200ms ease; }
+.quantity-button:active, .order-controls button:active, .add-to-order:active { transform: scale(.96); }
+
+.ax-faq-answer, .att-faq-answer, .att-mobile-accordion-content, .accordion-content { transition: height 300ms var(--att-ease), opacity 300ms ease; }
+.ax-service-panel, .att-explorer-panel, .att-tab-panel { transition: opacity 250ms var(--att-ease), transform 250ms var(--att-ease); }
+
+@media (max-width: 760px) {
+  .att-reveal { transform: translateY(12px); transition-duration: 500ms; }
+  .product-card:hover, .ax-service-card:hover, .ax-training-card:hover, .ax-why-card:hover, .att-service-card:hover, .att-pathway-card:hover, .service-card:hover { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .att-reveal, .att-reveal[data-att-direction] { opacity: 1 !important; transform: none !important; }
+}
