@@ -43,7 +43,7 @@ function OrderPage() {
           const p = products.find(p => p.id === l.productId)!;
           const price = linePrice(p, l.quantity, true);
           return <article className="order-page-row" key={l.productId}>
-            <Link to="/products/$id" params={{id:p.id}} className="order-page-thumb"><img src={p.image} alt={p.name} width={100} height={100}/></Link>
+            <Link to="/products/$id" params={{id:p.id}} className="order-page-thumb"><img src={p.image} alt={p.name} width={100} height={100} decoding="async"/></Link>
             <div className="order-page-info"><h2><Link to="/products/$id" params={{id:p.id}}>{p.name}</Link></h2>
               <p>{p.part && `${p.part} · `}{price ? `${rwf(price.unitPrice)} / ${price.unit}${price.status !== "confirmed" ? "" : ""}` : "Quotation required"}</p>
             </div>

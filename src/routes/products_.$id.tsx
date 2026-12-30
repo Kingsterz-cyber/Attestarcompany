@@ -88,6 +88,7 @@ function ProductDetail() {
             width={650}
             height={550}
             fetchPriority="high"
+            decoding="async"
           />
         </div>
         <div className="detail-copy">

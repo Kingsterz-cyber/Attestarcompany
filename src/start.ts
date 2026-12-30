@@ -25,6 +25,13 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+// The generated attacher reads the public Supabase client, which throws while Supabase
+// credentials are absent. Without them no browser session can exist, so public server
+// functions (filter lookup, quote form) should still run instead of every call failing.
+const supabaseAuthConfigured = Boolean(
+  import.meta.env["VITE_SUPABASE_URL"] && import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
+);
+
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
 // Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth], the bearer token that
@@ -32,6 +39,6 @@ const csrfMiddleware = createCsrfMiddleware({
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: supabaseAuthConfigured ? [attachSupabaseAuth] : [],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

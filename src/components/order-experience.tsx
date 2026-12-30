@@ -363,7 +363,14 @@ function OrderDrawer({
                 const price = linePrice(p, l.quantity, true);
                 return (
                   <article className="order-item" key={l.productId}>
-                    <img src={p.image} alt={p.name} width={72} height={72} />
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      width={72}
+                      height={72}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <div>
                       <h3>{p.name}</h3>
                       <small>

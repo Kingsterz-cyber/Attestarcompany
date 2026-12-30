@@ -487,7 +487,8 @@ export const products: Product[] = suppliedProducts.map((p) => {
     generators: { unitPrice: 1000000, unit: "generator", status: "demo" },
   };
   const pricing = pricingById[p.id] ?? fallback[p.category];
-  return { ...p, pricing: { ...pricing } };
+  // A category without pricing metadata keeps the product unpriced instead of an empty object.
+  return pricing ? { ...p, pricing: { ...pricing } } : p;
 });
 
 const homepageFeaturedIds = ["hiro-hp22800s", "hiro-hp19800s", "perkins-20kva", "part-00", "part-02", "part-07"];

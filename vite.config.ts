@@ -6,7 +6,9 @@ export default defineConfig({
       entry: "server",
     },
   },
-  server: {
-    allowedHosts: [".vercel.run"], // Allows this host and future sandbox subdomains
+  vite: {
+    server: {
+      allowedHosts: [".vercel.run"], // Allows this host and future sandbox subdomains
+    },
   },
 });
