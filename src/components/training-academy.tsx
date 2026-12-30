@@ -74,11 +74,12 @@ export function TrainingAcademy({ compact = false }: TrainingAcademyProps) {
         <div className="training-deliverables">
           <figure className="training-deliverables-photo">
             <img
-              src="/generator-training-workshop.png"
+              src="/generator-training-workshop.webp"
               alt="Illustrative scene of an instructor showing adult trainees a diesel generator"
               width={1536}
               height={1024}
               loading="lazy"
+              decoding="async"
             />
             <figcaption>Illustrative generator training workshop scene</figcaption>
           </figure>

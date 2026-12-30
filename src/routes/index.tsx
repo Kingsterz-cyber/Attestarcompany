@@ -18,13 +18,27 @@ import {
 import { SocialProof } from "../components/social-proof";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
+  head: () => {
+    const head = pageHead(
       "Attestar Company Limited | Generator Spare Parts in Rwanda",
       "Shop generator spare parts in Rwanda at Attestar Company Limited. Explore filters, engine oils, batteries, technical services and generator repair training.",
       "/",
       { fullTitle: true, image: "/images/seo-home.jpg" },
-    ),
+    );
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        // The hero photo is the homepage LCP element, so start its download with the document.
+        {
+          rel: "preload",
+          as: "image",
+          href: "/images/attestar-hero-generator.webp",
+          fetchPriority: "high",
+        },
+      ],
+    };
+  },
   component: Home,
 });
 

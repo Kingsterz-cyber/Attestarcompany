@@ -260,14 +260,28 @@ export function scanReveals(root: ParentNode) {
   if (containsGuarded) clearMotionGuard();
 }
 
+/**
+ * Defers DOM writes to the frame after the current task. Hydration compares server
+ * HTML with client props across Suspense chunks; mutating reveal attributes during a
+ * layout effect would make the next chunk hydrate against changed attributes.
+ */
+function scheduleScan(run: () => void): () => void {
+  if (typeof requestAnimationFrame !== "function") {
+    run();
+    return () => {};
+  }
+  const frame = requestAnimationFrame(run);
+  return () => cancelAnimationFrame(frame);
+}
+
 export function useRevealOnScroll(
   ref: RefObject<HTMLElement | null>,
   key: string | number = "static",
 ) {
-  useIsoLayoutEffect(() => {
+  useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    scanReveals(root);
+    return scheduleScan(() => scanReveals(root));
   }, [ref, key]);
 }
 
@@ -450,24 +464,34 @@ export function usePageMotion(pathname: string, mainRef: RefObject<HTMLElement |
     // styles for the whole document (the root element carries :has() header rules).
     const bar = document.querySelector<HTMLElement>(".att-scroll-progress");
     if (!bar) return;
+    // One measurement per frame: scroll fires far more often than the bar can visibly change.
+    let frame = 0;
     const updateProgress = () => {
+      frame = 0;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
       bar.style.setProperty("--att-scroll-progress", `${progress}%`);
     };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    const scheduleProgress = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(updateProgress);
+    };
+    scheduleProgress();
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", scheduleProgress);
     };
   }, [pathname]);
 
-  useIsoLayoutEffect(() => {
+  useEffect(() => {
     resetRevealWatchers();
-    scanReveals(document);
-    clearMotionGuard();
+    return scheduleScan(() => {
+      scanReveals(document);
+      clearMotionGuard();
+    });
   }, [pathname]);
 
   useIsoLayoutEffect(() => {

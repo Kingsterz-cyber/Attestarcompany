@@ -63,7 +63,8 @@ describe("Order enquiry rules", () => {
     expect(linePrice(p, 50)?.subtotal).toBe(600000);
   });
   it("does not invent totals for unpriced products or public demonstration prices", () => {
-    expect(linePrice({ ...products[2]!, pricing: undefined }, 10)).toBeUndefined();
+    const { pricing: _omitted, ...unpriced } = products[2]!;
+    expect(linePrice(unpriced, 10)).toBeUndefined();
     expect(
       linePrice({ ...filter, pricing: { ...filter.pricing!, status: "demo" } }, 10),
     ).toBeUndefined();

@@ -39,7 +39,7 @@ export function HomeHero() {
     <section className="ax-hero" aria-labelledby="hero-title" ref={ref}>
       <img
         className="ax-hero-photo"
-        src="/images/attestar-hero-generator.jpeg"
+        src="/images/attestar-hero-generator.webp"
         alt="Industrial diesel generator representing Attestar's generator parts and technical services"
         width={1344}
         height={756}
@@ -534,15 +534,17 @@ export function WhyChoose() {
             width={400}
             height={400}
             loading="lazy"
+            decoding="async"
             data-reveal="left"
           />
           <img
             className="ax-why-img ax-why-img-2"
-            src="/generator-training-workshop.png"
+            src="/generator-training-workshop.webp"
             alt=""
             width={600}
             height={400}
             loading="lazy"
+            decoding="async"
             data-reveal="up"
             data-reveal-delay="120"
           />
@@ -553,6 +555,7 @@ export function WhyChoose() {
             width={400}
             height={400}
             loading="lazy"
+            decoding="async"
             data-reveal="right"
           />
         </div>

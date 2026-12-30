@@ -40,6 +40,7 @@ function About() {
               width={1344}
               height={756}
               fetchPriority="high"
+              decoding="async"
             />
             <span className="photo-credit">Supplied studio imagery</span>
           </div>
