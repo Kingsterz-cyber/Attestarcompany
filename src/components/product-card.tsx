@@ -1,29 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { categoryName, type Product } from "../lib/catalog";
-import {
-  ProductPrice,
-  ProductOrderControls,
-} from "./order-experience";
+import { ProductPrice, ProductOrderControls } from "./order-experience";
 
-export function ProductCard({ product: p }: { product: Product }) {
-  const imageAlt = [
-    p.brand,
-    p.name,
-    p.part ? `part number ${p.part}` : "",
-  ]
+export function ProductCard({ product: p, reveal = true }: { product: Product; reveal?: boolean }) {
+  const imageAlt = [p.brand, p.name, p.part ? `part number ${p.part}` : ""]
     .filter(Boolean)
     .join(" ");
 
-  const productLabel = [
-    p.name,
-    p.part ? `(${p.part})` : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const productLabel = [p.name, p.part ? `(${p.part})` : ""].filter(Boolean).join(" ");
 
   return (
-    <article className="product-card">
+    <article className="product-card" data-reveal={reveal ? "up" : undefined}>
       <Link
         to="/products/$id"
         params={{ id: p.id }}
@@ -39,9 +27,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           decoding="async"
         />
 
-        <span className="product-badge">
-          {categoryName(p.category)}
-        </span>
+        <span className="product-badge">{categoryName(p.category)}</span>
 
         <span className="image-arrow" aria-hidden="true">
           <ArrowUpRight size={17} />
@@ -51,25 +37,17 @@ export function ProductCard({ product: p }: { product: Product }) {
       <div className="product-info">
         <div className="product-title-row">
           <h3>
-            <Link
-              to="/products/$id"
-              params={{ id: p.id }}
-            >
+            <Link to="/products/$id" params={{ id: p.id }}>
               {p.name}
             </Link>
           </h3>
 
-          {p.part && (
-            <span className="part-pill numeric">
-              {p.part}
-            </span>
-          )}
+          {p.part && <span className="part-pill numeric">{p.part}</span>}
         </div>
 
         <p>
           {p.brand ? `${p.brand} · ` : ""}
-          {p.summary ??
-            "Ask us to confirm fitment with your engine details."}
+          {p.summary ?? "Ask us to confirm fitment with your engine details."}
         </p>
 
         <div className="product-purchase">

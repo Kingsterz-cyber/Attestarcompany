@@ -14,8 +14,9 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { generalWhatsAppUrl } from "../lib/whatsapp";
+import { useDisclosureMotion, usePanelEntrance, useRevealOnScroll } from "../lib/motion";
 
 type Service = {
   title: string;
@@ -145,9 +146,25 @@ const serviceFaqs = [
   },
 ];
 
-function ContactLink({ subject, children }: { subject: string; children: React.ReactNode }) {
+function ContactLink({
+  subject,
+  children,
+  panelItem = false,
+  reveal = false,
+}: {
+  subject: string;
+  children: React.ReactNode;
+  panelItem?: boolean;
+  reveal?: boolean;
+}) {
   return (
-    <Link to="/contact" search={{ subject }} className="att-button att-button-primary">
+    <Link
+      to="/contact"
+      search={{ subject }}
+      className="att-button att-button-primary"
+      data-panel-item={panelItem ? "" : undefined}
+      data-reveal={reveal ? "up" : undefined}
+    >
       {children}
       <ArrowUpRight size={17} aria-hidden="true" />
     </Link>
@@ -156,6 +173,11 @@ function ContactLink({ subject, children }: { subject: string; children: React.R
 
 export function ServicesExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useRevealOnScroll(rootRef);
+  usePanelEntrance(panelRef, activeIndex);
+  useDisclosureMotion(rootRef);
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key))
@@ -178,32 +200,47 @@ export function ServicesExperience() {
   }
 
   return (
-    <div className="att-technical-page services-page">
+    <div className="att-technical-page services-page" ref={rootRef}>
       <section className="att-page-hero" aria-labelledby="services-hero-title">
         <div className="att-container att-hero-layout">
           <div className="att-hero-copy">
-            <p className="att-eyebrow">ATTESTAR TECHNICAL SERVICES</p>
-            <h1 id="services-hero-title">
+            <p className="att-eyebrow" data-reveal="fade" data-reveal-delay="40">
+              ATTESTAR TECHNICAL SERVICES
+            </p>
+            <h1 id="services-hero-title" data-reveal="up" data-reveal-delay="100">
               Reliable Power.
               <br />
               <span>Expert Technical Support.</span>
             </h1>
-            <p className="att-hero-description">
+            <p className="att-hero-description" data-reveal="up" data-reveal-delay="220">
               From generator maintenance and repair to electrical troubleshooting, Attestar Company
               Limited provides technical support for businesses, technicians and generator owners
               across Rwanda.
             </p>
-            <div className="att-hero-actions">
-              <a className="att-button att-button-primary" href="#service-explorer">
+            <div
+              className="att-hero-actions"
+              data-reveal-group
+              data-reveal-stagger="90"
+              data-reveal-base="300"
+            >
+              <a
+                className="att-button att-button-primary"
+                href="#service-explorer"
+                data-reveal="up"
+              >
                 Explore Services <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <ContactLink subject="Service quotation enquiry">Request a Quote</ContactLink>
+              <ContactLink subject="Service quotation enquiry" reveal>
+                Request a Quote
+              </ContactLink>
             </div>
           </div>
           <div className="att-hero-visual" aria-hidden="true">
-            <div className="att-visual-frame">
-              <span className="att-visual-tag">POWER SYSTEMS / RW</span>
-              <div className="att-visual-dial">
+            <div className="att-visual-frame" data-reveal="visual">
+              <span className="att-visual-tag" data-reveal="fade" data-reveal-delay="360">
+                POWER SYSTEMS / RW
+              </span>
+              <div className="att-visual-dial" data-reveal="scale" data-reveal-delay="420">
                 <span className="att-dial-core">
                   <ZapGraphic />
                 </span>
@@ -211,7 +248,7 @@ export function ServicesExperience() {
                 <span className="att-dial-mark att-mark-two">50 Hz</span>
                 <span className="att-dial-mark att-mark-three">400 V</span>
               </div>
-              <div className="att-waveform">
+              <div className="att-waveform" data-reveal="fade" data-reveal-delay="520">
                 <i />
                 <i />
                 <i />
@@ -221,7 +258,7 @@ export function ServicesExperience() {
                 <i />
                 <i />
               </div>
-              <div className="att-visual-readout">
+              <div className="att-visual-readout" data-reveal="fade" data-reveal-delay="580">
                 <span>TECHNICAL SUPPORT</span>
                 <strong>RW / 01</strong>
               </div>
@@ -232,13 +269,24 @@ export function ServicesExperience() {
 
       <section className="att-section-intro" aria-labelledby="services-intro-title">
         <div className="att-container att-centered-intro">
-          <p className="att-eyebrow">OUR EXPERTISE</p>
-          <h2 id="services-intro-title">Technical Services for Reliable Power.</h2>
-          <p>
+          <p className="att-eyebrow" data-reveal="fade">
+            OUR EXPERTISE
+          </p>
+          <h2 id="services-intro-title" data-reveal="up" data-reveal-delay="70">
+            Technical Services for Reliable Power.
+          </h2>
+          <p data-reveal="up" data-reveal-delay="140">
             Explore our technical service areas and find the right support for your generator and
             power equipment.
           </p>
-          <div className="att-intro-rule">
+          <div className="att-intro-rule" data-reveal="fade" data-reveal-delay="180">
+            <i
+              className="att-intro-line"
+              aria-hidden="true"
+              data-reveal="line"
+              data-reveal-group
+              data-reveal-delay="220"
+            />
             <span />
           </div>
         </div>
@@ -252,10 +300,16 @@ export function ServicesExperience() {
         <div className="att-container">
           <div className="att-section-heading att-section-heading-light">
             <div>
-              <p className="att-eyebrow">SERVICE EXPLORER</p>
-              <h2 id="service-explorer-title">Find the right technical support.</h2>
+              <p className="att-eyebrow" data-reveal="fade">
+                SERVICE EXPLORER
+              </p>
+              <h2 id="service-explorer-title" data-reveal="up" data-reveal-delay="70">
+                Find the right technical support.
+              </h2>
             </div>
-            <p>Select an area to see what you can discuss with our team.</p>
+            <p data-reveal="up" data-reveal-delay="140">
+              Select an area to see what you can discuss with our team.
+            </p>
           </div>
           <div className="att-explorer">
             <div
@@ -263,6 +317,8 @@ export function ServicesExperience() {
               role="tablist"
               aria-label="Technical service areas"
               aria-orientation="vertical"
+              data-reveal-group
+              data-reveal-stagger="55"
             >
               {services.map((service, index) => {
                 const Icon = service.icon;
@@ -278,6 +334,8 @@ export function ServicesExperience() {
                     tabIndex={activeIndex === index ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(event) => moveTab(event, index)}
+                    data-reveal="up"
+                    data-reveal-icon
                   >
                     <span className="att-tab-icon">
                       <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
@@ -291,7 +349,7 @@ export function ServicesExperience() {
                 );
               })}
             </div>
-            <div className="att-explorer-panels">
+            <div className="att-explorer-panels" ref={panelRef}>
               {services.map((service, index) => {
                 const Icon = service.icon;
                 return (
@@ -304,20 +362,22 @@ export function ServicesExperience() {
                     tabIndex={0}
                     hidden={activeIndex !== index}
                   >
-                    <div className="att-panel-kicker">
+                    <div className="att-panel-kicker" data-panel-item>
                       <span>SERVICE {String(index + 1).padStart(2, "0")}</span>
                       <span>{service.label}</span>
                     </div>
-                    <div className="att-panel-title-row">
+                    <div className="att-panel-title-row" data-panel-item>
                       <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
                       <h3>{service.title}</h3>
                     </div>
-                    <p className="att-panel-description">{service.description}</p>
-                    <div className="att-panel-divider" />
-                    <h4>What this service covers</h4>
+                    <p className="att-panel-description" data-panel-item>
+                      {service.description}
+                    </p>
+                    <div className="att-panel-divider" data-panel-item />
+                    <h4 data-panel-item>What this service covers</h4>
                     <ul className="att-feature-list">
                       {service.points.map((point) => (
-                        <li key={point}>
+                        <li key={point} data-panel-item>
                           <span>
                             <Check size={14} strokeWidth={2.2} aria-hidden="true" />
                           </span>
@@ -325,7 +385,7 @@ export function ServicesExperience() {
                         </li>
                       ))}
                     </ul>
-                    <ContactLink subject={`Service enquiry: ${service.title}`}>
+                    <ContactLink subject={`Service enquiry: ${service.title}`} panelItem>
                       Discuss {service.title}
                     </ContactLink>
                   </div>
@@ -333,7 +393,7 @@ export function ServicesExperience() {
               })}
             </div>
           </div>
-          <div className="att-mobile-explorer">
+          <div className="att-mobile-explorer" data-reveal-group data-reveal-stagger="60">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
@@ -341,6 +401,8 @@ export function ServicesExperience() {
                   className="att-mobile-accordion"
                   name="service-accordion"
                   key={service.title}
+                  data-disclosure
+                  data-reveal="up"
                 >
                   <summary>
                     <span className="att-tab-icon">
@@ -352,7 +414,7 @@ export function ServicesExperience() {
                     </span>
                     <span className="att-mobile-accordion-mark" aria-hidden="true" />
                   </summary>
-                  <div className="att-mobile-accordion-content">
+                  <div className="att-mobile-accordion-content" data-disclosure-panel>
                     <span className="att-mobile-accordion-label">
                       SERVICE {String(index + 1).padStart(2, "0")} / {service.label}
                     </span>
@@ -380,27 +442,52 @@ export function ServicesExperience() {
       <section className="att-coverage-section" aria-labelledby="coverage-title">
         <div className="att-container">
           <div className="att-centered-intro att-coverage-intro">
-            <p className="att-eyebrow">SERVICE COVERAGE</p>
-            <h2 id="coverage-title">Support Across Your Generator&apos;s Lifecycle.</h2>
-            <p>
+            <p className="att-eyebrow" data-reveal="fade">
+              SERVICE COVERAGE
+            </p>
+            <h2 id="coverage-title" data-reveal="up" data-reveal-delay="70">
+              Support Across Your Generator&apos;s Lifecycle.
+            </h2>
+            <p data-reveal="up" data-reveal-delay="140">
               From routine care to technical fault assessment, explore the areas where our team can
               assist.
             </p>
           </div>
           <div className="att-timeline-grid">
-            <div className="att-timeline-track" aria-hidden="true">
+            <div
+              className="att-timeline-track"
+              aria-hidden="true"
+              data-reveal-group
+              data-reveal-stagger="90"
+            >
+              <i
+                className="att-timeline-line"
+                data-reveal="line"
+                data-reveal-group
+                data-reveal-delay="120"
+              />
               {coverage.map((item) => (
-                <span key={item.title}>
+                <span key={item.title} data-reveal="fade">
                   <i />
                   {item.title}
                 </span>
               ))}
             </div>
-            <div className="att-coverage-cards">
+            <div
+              className="att-coverage-cards"
+              data-reveal-group
+              data-reveal-stagger="80"
+              data-reveal-base="120"
+            >
               {coverage.map((item, index) => {
                 const Icon = item.icon;
                 return (
-                  <article className="att-coverage-card" key={item.title}>
+                  <article
+                    className="att-coverage-card"
+                    key={item.title}
+                    data-reveal="up"
+                    data-reveal-icon
+                  >
                     <div className="att-card-number">
                       0{index + 1}
                       <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
@@ -426,14 +513,30 @@ export function ServicesExperience() {
         <div className="att-container">
           <div className="att-section-heading att-section-heading-light">
             <div>
-              <p className="att-eyebrow">A CLEAR NEXT STEP</p>
-              <h2 id="service-process-title">How to Request a Service.</h2>
+              <p className="att-eyebrow" data-reveal="fade">
+                A CLEAR NEXT STEP
+              </p>
+              <h2 id="service-process-title" data-reveal="up" data-reveal-delay="70">
+                How to Request a Service.
+              </h2>
             </div>
-            <p>
+            <p data-reveal="up" data-reveal-delay="140">
               Start with the details you have. The scope and arrangements can be discussed directly.
             </p>
           </div>
-          <div className="att-process-grid">
+          <div
+            className="att-process-grid"
+            data-reveal-group
+            data-reveal-stagger="90"
+            data-reveal-base="160"
+          >
+            <span
+              className="att-process-line"
+              aria-hidden="true"
+              data-reveal="line"
+              data-reveal-group
+              data-reveal-delay="80"
+            />
             {[
               {
                 number: "01",
@@ -456,7 +559,7 @@ export function ServicesExperience() {
             ].map((step) => {
               const Icon = step.icon;
               return (
-                <article className="att-process-step" key={step.number}>
+                <article className="att-process-step" key={step.number} data-reveal="up">
                   <span className="att-step-number">{step.number}</span>
                   <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
                   <h3>{step.title}</h3>
@@ -471,18 +574,26 @@ export function ServicesExperience() {
       <section className="att-faq-section" aria-labelledby="service-faq-title">
         <div className="att-container att-faq-layout">
           <div className="att-faq-heading">
-            <p className="att-eyebrow">COMMON QUESTIONS</p>
-            <h2 id="service-faq-title">Service Information.</h2>
-            <p>Details that help you start a useful conversation with our technical team.</p>
+            <p className="att-eyebrow" data-reveal="fade">
+              COMMON QUESTIONS
+            </p>
+            <h2 id="service-faq-title" data-reveal="up" data-reveal-delay="70">
+              Service Information.
+            </h2>
+            <p data-reveal="up" data-reveal-delay="140">
+              Details that help you start a useful conversation with our technical team.
+            </p>
           </div>
-          <div className="att-faq-list">
+          <div className="att-faq-list" data-reveal-group data-reveal-stagger="60">
             {serviceFaqs.map((faq) => (
-              <details className="att-faq-item" key={faq.question}>
+              <details className="att-faq-item" key={faq.question} data-disclosure data-reveal="up">
                 <summary>
                   {faq.question}
                   <span aria-hidden="true" />
                 </summary>
-                <p>{faq.answer}</p>
+                <div className="att-faq-panel" data-disclosure-panel>
+                  <p>{faq.answer}</p>
+                </div>
               </details>
             ))}
           </div>
@@ -492,20 +603,32 @@ export function ServicesExperience() {
       <section className="att-final-cta" aria-labelledby="services-cta-title">
         <div className="att-container att-final-cta-inner">
           <div>
-            <p className="att-eyebrow">ATTESTAR TECHNICAL SERVICES</p>
-            <h2 id="services-cta-title">Need Technical Support?</h2>
-            <p>
+            <p className="att-eyebrow" data-reveal="fade">
+              ATTESTAR TECHNICAL SERVICES
+            </p>
+            <h2 id="services-cta-title" data-reveal="up" data-reveal-delay="70">
+              Need Technical Support?
+            </h2>
+            <p data-reveal="up" data-reveal-delay="140">
               Tell us about your generator and the assistance you need. Our team will help you
               discuss the appropriate next steps.
             </p>
           </div>
-          <div className="att-final-actions">
-            <ContactLink subject="Service enquiry">Request a Service Quote</ContactLink>
+          <div
+            className="att-final-actions"
+            data-reveal-group
+            data-reveal-stagger="90"
+            data-reveal-base="200"
+          >
+            <ContactLink subject="Service enquiry" reveal>
+              Request a Service Quote
+            </ContactLink>
             <a
               className="att-button att-button-outline"
               href={generalWhatsAppUrl}
               target="_blank"
               rel="noreferrer"
+              data-reveal="up"
             >
               WhatsApp Our Team <MessageCircle size={17} aria-hidden="true" />
             </a>

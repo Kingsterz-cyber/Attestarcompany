@@ -161,6 +161,11 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `document.documentElement.classList.remove("dark");`,
           }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;if(!window.matchMedia||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("att-motion-pending");setTimeout(function(){d.classList.remove("att-motion-pending")},1400)}catch(e){}})();`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>

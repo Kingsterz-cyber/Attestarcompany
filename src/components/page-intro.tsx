@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useRevealOnScroll } from "../lib/motion";
+
 export function PageIntro({
   eyebrow,
   title,
@@ -10,12 +12,20 @@ export function PageIntro({
   description: string;
   children?: ReactNode;
 }) {
+  const ref = useRef<HTMLElement>(null);
+  useRevealOnScroll(ref);
   return (
-    <section className="page-intro">
+    <section className="page-intro" ref={ref}>
       <div className="container">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <span className="eyebrow" data-reveal="fade">
+          {eyebrow}
+        </span>
+        <h1 data-reveal="up" data-reveal-delay="80">
+          {title}
+        </h1>
+        <p data-reveal="up" data-reveal-delay="160">
+          {description}
+        </p>
         {children}
       </div>
     </section>

@@ -122,7 +122,7 @@ function Products() {
       <div className="container catalogue">
         {/* Catalogue toolbar */}
 
-        <div className="catalogue-toolbar">
+        <div className="catalogue-toolbar" data-reveal="fade" data-reveal-delay="180">
           <div className="catalogue-search">
             <Search size={20} />
 
@@ -167,6 +167,7 @@ function Products() {
             onClick={() => setFiltersOpen(!filtersOpen)}
 
             aria-expanded={filtersOpen}
+            aria-controls="catalogue-filters"
           >
             <SlidersHorizontal size={18} />
             Filters
@@ -200,7 +201,10 @@ function Products() {
         <div className="catalogue-layout">
           {/* Filter sidebar */}
 
-          <aside className={`filter-sidebar ${filtersOpen ? "is-open" : ""}`}>
+          <aside
+            id="catalogue-filters"
+            className={`filter-sidebar ${filtersOpen ? "is-open" : ""}`}
+          >
             <div className="filter-heading">
               <h2>
                 <SlidersHorizontal size={17} />
@@ -310,14 +314,18 @@ function Products() {
               </Link>
             </div>
           </aside>
-          {filtersOpen && (
-            <button
-              type="button"
-              className="filter-sidebar-backdrop"
-              aria-label="Close product filters"
-              onClick={() => setFiltersOpen(false)}
-            />
-          )}
+          {/*
+            Kept mounted so the overlay can fade in and out; it is removed from
+            the tab order and accessibility tree while the filters are closed.
+          */}
+          <button
+            type="button"
+            className={`filter-sidebar-backdrop ${filtersOpen ? "is-visible" : ""}`}
+            aria-label="Close product filters"
+            aria-hidden={!filtersOpen}
+            tabIndex={filtersOpen ? 0 : -1}
+            onClick={() => setFiltersOpen(false)}
+          />
 
           {/* Catalogue results */}
 
@@ -337,7 +345,7 @@ function Products() {
             {results.length ? (
               <div className="product-grid catalogue-grid">
                 {results.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <ProductCard key={p.id} product={p} reveal={false} />
                 ))}
 
                 <CustomPartsCard />

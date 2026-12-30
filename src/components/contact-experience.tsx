@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { contactSchema } from "../lib/contact-schema";
 import { submitContact } from "../lib/contact.functions";
+import { useRevealOnScroll } from "../lib/motion";
 import { generalWhatsAppUrl, whatsappDisplay, whatsappUrl } from "../lib/whatsapp";
 
 const topics = [
@@ -54,6 +55,8 @@ export function ContactExperience({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const submit = useServerFn(submitContact);
   const mutation = useMutation({ mutationFn: submit });
+  const rootRef = useRef<HTMLElement>(null);
+  useRevealOnScroll(rootRef);
   const activeTopic = useMemo(() => {
     const normalized = subject.toLowerCase();
     return (
@@ -75,6 +78,7 @@ export function ContactExperience({
       id="contact"
       className="contact13-section section"
       aria-labelledby="contact-form-title"
+      ref={rootRef}
     >
       <div className="container">
         <a
@@ -82,6 +86,7 @@ export function ContactExperience({
           href={generalWhatsAppUrl}
           target="_blank"
           rel="noreferrer"
+          data-reveal="up"
         >
           <span className="whatsapp-banner-icon">
             <MessageCircle size={23} />
@@ -94,8 +99,13 @@ export function ContactExperience({
             Open WhatsApp <ArrowUpRight size={17} />
           </span>
         </a>
-        <div className="contact13-layout">
-          <div className="contact-form-panel contact13-panel" id="enquiry-form">
+        <div
+          className="contact13-layout"
+          data-reveal-group
+          data-reveal-stagger="90"
+          data-reveal-base="80"
+        >
+          <div className="contact-form-panel contact13-panel" id="enquiry-form" data-reveal="up">
             {mutation.data?.ok ? (
               <div role="status" className="success-state">
                 <CheckCircle2 size={45} />
@@ -264,22 +274,50 @@ export function ContactExperience({
               </form>
             )}
           </div>
-          <aside className="responder-card" aria-live="polite">
+          <aside className="responder-card" aria-live="polite" data-reveal="up">
             <span className="responder-status">
               <span /> ENQUIRY DESK
             </span>
-            <span className="responder-icon">
+            <span
+              className="responder-icon att-swap-in"
+              key={`icon-${activeTopic.name}`}
+              style={{ animationDelay: "40ms" }}
+            >
               <activeTopic.icon size={30} strokeWidth={1.35} />
             </span>
-            <span className="eyebrow gold">{activeTopic.name}</span>
-            <h3>{activeTopic.title}</h3>
-            <p>{activeTopic.text}</p>
-            <div className="responder-prompt">
+            <span
+              className="eyebrow gold att-swap-in"
+              key={`topic-${activeTopic.name}`}
+              style={{ animationDelay: "70ms" }}
+            >
+              {activeTopic.name}
+            </span>
+            <h3
+              className="att-swap-in"
+              key={`title-${activeTopic.name}`}
+              style={{ animationDelay: "100ms" }}
+            >
+              {activeTopic.title}
+            </h3>
+            <p
+              className="att-swap-in"
+              key={`text-${activeTopic.name}`}
+              style={{ animationDelay: "130ms" }}
+            >
+              {activeTopic.text}
+            </p>
+            <div
+              className="responder-prompt att-swap-in"
+              key={`prompt-${activeTopic.name}`}
+              style={{ animationDelay: "160ms" }}
+            >
               <MessageSquare size={18} />
               <span>{activeTopic.prompt}</span>
             </div>
             <a
-              className="responder-whatsapp"
+              className="responder-whatsapp att-swap-in"
+              key={`wa-${activeTopic.name}`}
+              style={{ animationDelay: "190ms" }}
               href={whatsappUrl(
                 `Hello Attestar, I need help with ${activeTopic.name}. ${activeTopic.prompt}`,
               )}

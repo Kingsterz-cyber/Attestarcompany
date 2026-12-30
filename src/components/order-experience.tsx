@@ -91,11 +91,16 @@ export function OrderProvider({ children }: { children: ReactNode }) {
 function FloatingOrderButton({ visible }: { visible: boolean }) {
   const order = useOrder();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const count = order.lines.reduce((n, l) => n + l.quantity, 0) +
+  const count =
+    order.lines.reduce((n, l) => n + l.quantity, 0) +
     order.custom.reduce((n, c) => n + c.quantity, 0);
   if (!visible || !count || pathname.replace(/\/$/, "") === "/order") return null;
   return (
-    <Link to="/order" className="floating-order-review" aria-label={`Review your order, ${count} units`}>
+    <Link
+      to="/order"
+      className="floating-order-review"
+      aria-label={`Review your order, ${count} units`}
+    >
       <ShoppingBag size={19} aria-hidden="true" />
       <span>Review your order</span>
       <span className="floating-order-count">{count}</span>
@@ -154,14 +159,25 @@ export function QuantityControl({
     </div>
   );
 }
-export function ProductOrderControls({ product: p }: { product: Product }) {
+export function ProductOrderControls({
+  product: p,
+  reveal = false,
+}: {
+  product: Product;
+  reveal?: boolean;
+}) {
   const order = useOrder();
   const [q, setQ] = useState(1),
     [added, setAdded] = useState(false);
   const price = linePrice(p, q, true);
   return (
-    <div className="product-order-controls">
-      <div className="order-control-row">
+    <div
+      className="product-order-controls"
+      data-reveal-group={reveal ? "" : undefined}
+      data-reveal-stagger={reveal ? "80" : undefined}
+      data-reveal-base={reveal ? "340" : undefined}
+    >
+      <div className="order-control-row" data-reveal={reveal ? "up" : undefined}>
         <QuantityControl
           value={q}
           onChange={(v) => {
@@ -171,14 +187,22 @@ export function ProductOrderControls({ product: p }: { product: Product }) {
           label={p.name}
         />
         <span className="order-line-subtotal" aria-live="polite" key={q}>
-          {price
-            ? <> <small>{"Subtotal"}</small><strong>{rwf(price.subtotal)}</strong> </>
-            : "Subtotal: quotation required"}
+          {price ? (
+            <>
+              {" "}
+              <small>{"Subtotal"}</small>
+              <strong>{rwf(price.subtotal)}</strong>{" "}
+            </>
+          ) : (
+            "Subtotal: quotation required"
+          )}
         </span>
       </div>
       <button
         type="button"
         className="button primary add-to-order"
+        data-added={added ? "true" : undefined}
+        data-reveal={reveal ? "up" : undefined}
         onClick={() => {
           order.add(p.id, q);
           setAdded(true);
@@ -392,7 +416,13 @@ function OrderDrawer({
                 </article>
               ))}
             </div>
-            <Link to="/order" className="button primary order-review-link" onClick={() => onOpenChange(false)}>Review Order <ArrowUpRight size={16} /></Link>
+            <Link
+              to="/order"
+              className="button primary order-review-link"
+              onClick={() => onOpenChange(false)}
+            >
+              Review Order <ArrowUpRight size={16} />
+            </Link>
             <div className="order-total">
               <strong>Confirmed-price subtotal: {rwf(totals.confirmed)}</strong>
               <span>
