@@ -19,29 +19,29 @@ const topics = [
   {
     name: "Spare parts quote",
     icon: Cog,
-    title: "Find the right component.",
-    text: "Share a part number, brand, product name or equipment model for a component enquiry.",
+    title: "Generator spare parts enquiries.",
+    text: "Enquire about generator spare parts in Rwanda. Share a part number, brand, product name or equipment model with Attestar.",
     prompt: "Include the part number and equipment model if you know them.",
   },
   {
     name: "Generator service",
     icon: Wrench,
-    title: "Tell us about your generator.",
-    text: "Describe what is happening and the repair, servicing or wiring support you need.",
+    title: "Generator service enquiries.",
+    text: "Describe your generator issue and the repair, maintenance or technical support you need.",
     prompt: "Include the generator model, the problem and any recent service if known.",
   },
   {
     name: "Technical training",
     icon: GraduationCap,
-    title: "Shape a training conversation.",
-    text: "Tell us your current experience, learning goals and the systems you want to understand.",
+    title: "Generator training enquiries.",
+    text: "Discuss generator operation, maintenance and technical training interests with Attestar in Rwanda.",
     prompt: "Include your experience level, preferred subjects and learning goals.",
   },
   {
     name: "General enquiry",
     icon: MessageSquare,
-    title: "How Can We Help You?",
-    text: "Start with the wider question. Your enquiry will be saved privately for the project owner.",
+    title: "Contact Attestar Company Limited.",
+    text: "Contact Attestar Company Limited about generator parts, technical services or other business enquiries.",
     prompt: "Share the context and the outcome you are looking for.",
   },
 ] as const;
@@ -139,8 +139,8 @@ export function ContactExperience({
                   mutation.mutate({ data: result.data });
                 }}
               >
-                <span className="eyebrow">TOPIC-ROUTED ENQUIRY</span>
-                <h2 id="contact-form-title">How Can We Help You?</h2>
+                <span className="eyebrow">ATTESTAR COMPANY LIMITED</span>
+                <h2 id="contact-form-title">How Can We Help With Your Generator Enquiry?</h2>
                 <p className="form-subtitle">
                   Choose a topic, then tell us what you’re working on.
                 </p>
