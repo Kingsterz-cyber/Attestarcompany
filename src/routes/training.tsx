@@ -6,10 +6,13 @@ import "../styles/services-training.css";
 export const Route = createFileRoute("/training")({
   head: () =>
     pageHead(
-      "Generator Repair Training in Rwanda",
-      "Explore generator operation, maintenance and technical training interests in Rwanda. Contact Attestar to discuss your requirements and possible arrangements.",
+      "Generator Repair & Maintenance Training in Rwanda",
+      "Enquire about generator repair, operation and maintenance training in Rwanda with Attestar Company Limited. Contact our team to discuss training requirements and availability.",
       "/training",
-      { breadcrumb: "Technical training", image: "/images/seo-training.jpg" },
+      {
+        breadcrumb: "Generator Training",
+        image: "/images/seo-training.jpg",
+      },
     ),
   component: Training,
 });
