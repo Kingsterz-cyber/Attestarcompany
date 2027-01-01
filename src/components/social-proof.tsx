@@ -1,54 +1,126 @@
-import { MessageCircle, Wrench } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { customerReviews } from "../lib/customer-reviews";
+
 export function SocialProof() {
-  const featured = customerReviews[0]!;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const featured = customerReviews[activeIndex]!;
+  const reviewCount = customerReviews.length;
+
+  const showPrevious = () => {
+    setActiveIndex((index) => (index - 1 + reviewCount) % reviewCount);
+  };
+
+  const showNext = () => {
+    setActiveIndex((index) => (index + 1) % reviewCount);
+  };
+
   return (
     <section className="social-proof-section section" aria-labelledby="social-proof-title">
       <div className="container ax-center-head review-heading">
-        <span className="ax-overline">CUSTOMER EXPERIENCES</span>
-        <h2 id="social-proof-title">What Our Customers Say</h2>
+        <span className="ax-overline">CUSTOMER FEEDBACK</span>
+        <h2 id="social-proof-title">
+          What Our <span>Customers Say</span>
+        </h2>
         <p>
-          Discover customer experiences with Attestar Company Limited, from sourcing generator spare
-          parts to finding compatible filters and accessing technical training.
+          Hear about experiences with Attestar, from finding generator parts to getting practical
+          technical support.
         </p>
       </div>
-      <p className="container social-sample-note">
-        Sample content — illustrative copy, not verified Attestar customer reviews.
-      </p>
+
       <div className="container social-proof-layout">
-        <article className="social-proof-featured">
-          <span className="review-label">
-            {featured.status === "sample" ? "Sample experience" : "Customer experience"}
-          </span>
-          <blockquote>“{featured.quote}”</blockquote>
-          <div className="social-featured-author">
-            <span className="social-avatar">
-              <Wrench size={18} />
-            </span>
-            <span>
-              <strong>{featured.topic}</strong>
-              <small>{featured.attribution ?? "Illustrative sample · no customer identity"}</small>
+        <article className="social-proof-featured" aria-label="Customer experience carousel">
+          <div className="social-review-topline">
+            <span className="social-review-topic">{featured.topic}</span>
+            <span className="review-label">
+              <span aria-hidden="true">•</span>
+              {featured.status === "sample" ? "Illustrative sample" : "Customer review"}
             </span>
           </div>
-        </article>
-        <div className="social-post-grid">
-          {customerReviews.slice(1).map((r) => (
-            <article className="social-post-card" key={r.id}>
-              <div className="social-post-topline">
-                <span className="social-author-copy">
-                  <strong>{r.topic}</strong>
-                  <small>
-                    {r.status === "sample"
-                      ? "Sample experience · not a genuine review"
-                      : r.attribution}
-                  </small>
-                </span>
-                <MessageCircle size={16} aria-hidden="true" />
+
+          <div className="social-review-copy" aria-live="polite" aria-atomic="true">
+            <Quote className="social-review-quote-icon" size={22} aria-hidden="true" />
+            <blockquote>“{featured.quote}”</blockquote>
+          </div>
+
+          <div className="social-review-footer">
+            <div className="social-review-attribution">
+              <strong>{featured.attribution ?? "Attestar customer experience"}</strong>
+              <small>
+                {featured.status === "sample"
+                  ? "Illustrative content, not verified customer feedback."
+                  : featured.attribution
+                    ? "Shared with permission."
+                    : "Customer identity not provided."}
+              </small>
+            </div>
+
+            <div className="social-carousel-controls" aria-label="Review navigation">
+              <button
+                className="social-carousel-arrow"
+                type="button"
+                onClick={showPrevious}
+                aria-label="Previous experience"
+              >
+                <ChevronLeft size={17} aria-hidden="true" />
+              </button>
+              <button
+                className="social-carousel-arrow"
+                type="button"
+                onClick={showNext}
+                aria-label="Next experience"
+              >
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+
+              <div className="social-carousel-indicators" aria-label="Choose an experience">
+                {customerReviews.map((review, index) => (
+                  <button
+                    className={index === activeIndex ? "is-active" : ""}
+                    key={review.id}
+                    type="button"
+                    aria-label={`Show experience ${index + 1} of ${reviewCount}`}
+                    aria-current={index === activeIndex ? "true" : undefined}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    <span />
+                  </button>
+                ))}
               </div>
-              <p className="social-post-quote">“{r.quote}”</p>
-            </article>
-          ))}
-        </div>
+
+              <span className="social-carousel-count" aria-live="polite">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(reviewCount).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <aside className="social-proof-experiences" aria-labelledby="social-experiences-title">
+          <div className="social-experiences-content">
+            <span className="social-experiences-kicker">CUSTOMER EXPERIENCES</span>
+            <h3 id="social-experiences-title">Practical support, with clear communication.</h3>
+            <ul>
+              <li>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                Help sourcing generator spare parts
+              </li>
+              <li>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                Guidance on filters and component compatibility
+              </li>
+              <li>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                Support for servicing, repairs and technical training
+              </li>
+            </ul>
+            <div className="social-experiences-action">
+              <a href="#contact" className="social-contact-link">
+                Talk to our team <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <small>Parts, generator servicing and technical training.</small>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

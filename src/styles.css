@@ -6498,11 +6498,377 @@ html.dark .view-all-components {
 .order-empty { display:grid; justify-items:center; gap:20px; padding:60px 10px; text-align:center; }
 .order-continue { display:block; margin:20px auto 0; color:var(--foreground); background:transparent; border:0; text-decoration:underline; font-size:12px; }
 .order-confirmation { padding:20px; border:1px solid var(--primary); border-radius:10px; }
-.review-heading { margin-bottom:20px; }
-.social-proof-section .review-heading h2 { color:var(--ivory); }
-.social-proof-section .review-heading p { color:var(--on-dark-secondary); }
-.review-label { font-size:11px; color:var(--on-dark-secondary); }
-.social-proof-featured blockquote { font-size:clamp(20px,2vw,27px); }
+/* Attestar customer feedback section. */
+.social-proof-section {
+  --foreground: var(--industrial);
+  --muted-foreground: color-mix(in oklab, var(--industrial) 68%, var(--background));
+  --social-review-surface: color-mix(in oklab, var(--background) 88%, oklch(1 0 0));
+  padding-block: clamp(64px, 8vw, 100px);
+  color: var(--foreground);
+  background: var(--background);
+}
+html.dark .social-proof-section {
+  --foreground: var(--ivory);
+  --muted-foreground: var(--on-dark-secondary);
+  --social-review-surface: var(--card);
+}
+.social-proof-section .review-heading {
+  max-width: 660px;
+  margin-bottom: 30px;
+}
+.social-proof-section .review-heading .ax-overline {
+  color: var(--gold);
+}
+.social-proof-section .review-heading h2 {
+  margin: 10px 0;
+  color: var(--foreground);
+  font-family: var(--font-outfit);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+.social-proof-section .review-heading h2 span {
+  color: var(--primary);
+}
+.social-proof-section .review-heading p {
+  max-width: 530px;
+  margin-inline: auto;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.social-proof-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.social-proof-featured {
+  display: flex;
+  min-width: 0;
+  min-height: 360px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 3.2vw, 34px);
+  border: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+  border-radius: 14px;
+  background: var(--social-review-surface);
+  box-shadow: 0 16px 38px oklch(0.2 0.025 250 / 0.08);
+}
+.social-review-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.social-review-topic {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.review-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--gold) 82%, var(--foreground));
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.review-label > span {
+  color: var(--gold);
+  font-size: 12px;
+}
+.social-review-copy {
+  position: relative;
+  margin: 28px 0 30px;
+  padding-left: 30px;
+}
+.social-review-quote-icon {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  color: var(--gold);
+}
+.social-review-copy blockquote {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-outfit);
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 500;
+  line-height: 1.52;
+}
+.social-review-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+}
+.social-review-attribution {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.social-review-attribution strong {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+.social-review-attribution small {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.social-carousel-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+.social-carousel-arrow {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+  border-radius: 50%;
+  color: var(--foreground);
+  background: var(--social-review-surface);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.social-carousel-arrow:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.social-carousel-arrow:focus-visible,
+.social-carousel-indicators button:focus-visible,
+.social-contact-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.social-carousel-indicators {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: 8px;
+}
+.social-carousel-indicators button {
+  display: grid;
+  width: 18px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.social-carousel-indicators button span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--muted-foreground);
+  opacity: 0.45;
+  transition: width 160ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+.social-carousel-indicators button.is-active span {
+  width: 18px;
+  background: var(--gold);
+  opacity: 1;
+}
+.social-carousel-count {
+  min-width: 38px;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+.social-proof-experiences {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 360px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 32px);
+  border-radius: 14px;
+  color: var(--ivory);
+  background-color: var(--industrial);
+  background-image:
+    linear-gradient(180deg, color-mix(in oklab, var(--industrial) 62%, transparent), color-mix(in oklab, var(--industrial) 92%, transparent)),
+    url("/images/attestar-hero-generator.jpeg");
+  background-position: center, 70% center;
+  background-size: cover;
+}
+.social-experiences-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+.social-experiences-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: color-mix(in oklab, var(--ivory) 78%, transparent);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.social-experiences-kicker::before {
+  width: 16px;
+  height: 1px;
+  background: var(--gold);
+  content: "";
+}
+.social-experiences-content h3 {
+  max-width: 330px;
+  margin: 0 0 18px;
+  color: var(--ivory);
+  font-family: var(--font-outfit);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.24;
+}
+.social-experiences-content ul {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.social-experiences-content li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  color: color-mix(in oklab, var(--ivory) 78%, transparent);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.social-experiences-content li svg {
+  margin-top: 1px;
+  color: var(--gold);
+}
+.social-experiences-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px 14px;
+  margin-top: 2px;
+}
+.social-contact-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--industrial);
+  background: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.social-contact-link:hover {
+  color: var(--ivory);
+  background: transparent;
+}
+.social-experiences-action small {
+  color: color-mix(in oklab, var(--ivory) 62%, transparent);
+  font-size: 9px;
+  line-height: 1.5;
+}
+@media (max-width: 800px) {
+  .social-proof-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
+    gap: 14px;
+  }
+  .social-proof-featured,
+  .social-proof-experiences {
+    min-height: 390px;
+    padding: 22px;
+  }
+  .social-review-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .social-proof-section .review-heading {
+    margin-bottom: 24px;
+  }
+  .social-proof-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social-proof-featured {
+    min-height: 360px;
+  }
+  .social-proof-experiences {
+    min-height: 340px;
+    background-position: center, 70% 58%;
+  }
+  .social-review-footer {
+    align-items: flex-end;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .social-carousel-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .social-carousel-indicators {
+    gap: 0;
+    margin-inline: 2px;
+  }
+}
+@media (max-width: 420px) {
+  .social-proof-featured {
+    min-height: 390px;
+    padding: 20px;
+  }
+  .social-review-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .social-review-copy {
+    margin-block: 22px;
+  }
+  .social-review-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .social-carousel-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .social-proof-experiences {
+    min-height: 360px;
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-carousel-arrow,
+  .social-carousel-indicators button span,
+  .social-contact-link {
+    transition: none;
+  }
+}
 @keyframes order-feedback { from { opacity:.4; transform:translateY(3px); } to { opacity:1; transform:none; } }
 @keyframes order-slide { from { opacity:.5; transform:translateX(30px); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion:no-preference) { .product-card { animation:order-feedback .35s ease-out; transition:transform .2s,border-color .2s,box-shadow .2s; } .product-card:hover { transform:translateY(-3px); } }
