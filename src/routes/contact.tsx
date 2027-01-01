@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { PageIntro } from "../components/page-intro";
@@ -5,14 +6,20 @@ import { ContactExperience } from "../components/contact-experience";
 import { pageHead } from "../lib/site";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: z.object({ subject: z.string().optional() }),
+  validateSearch: z.object({
+    subject: z.string().optional(),
+  }),
+
   head: () =>
     pageHead(
       "Contact Attestar Company Limited in Rwanda",
-      "Contact Attestar in Rwanda for generator spare parts, filter identification, technical support or training enquiries. Share your equipment details and request a quote.",
+      "Contact Attestar Company Limited in Rwanda for generator spare parts, filter identification, technical services and generator training enquiries. Request a quote.",
       "/contact",
-      { breadcrumb: "Contact" },
+      {
+        breadcrumb: "Contact Attestar",
+      },
     ),
+
   component: Contact,
 });
 
@@ -22,7 +29,7 @@ function Contact() {
   return (
     <>
       <PageIntro
-        eyebrow="LET'S FIND YOUR SOLUTION"
+        eyebrow="CONTACT ATTESTAR COMPANY LIMITED"
         title={
           <>
             Contact Attestar
@@ -30,8 +37,9 @@ function Contact() {
             <span>in Rwanda.</span>
           </>
         }
-        description="Need a component, technical support or practical training? Tell us what you’re working on."
+        description="Contact Attestar Company Limited for generator spare parts, filter identification, technical support and generator training enquiries in Rwanda."
       />
+
       <ContactExperience initialSubject={subject || "General enquiry"} />
     </>
   );
