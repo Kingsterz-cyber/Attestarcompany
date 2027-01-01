@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
@@ -33,7 +32,7 @@ const pathways = [
     number: "01",
     title: "Generator Operation & Daily Care",
     description:
-      "Foundational training interests covering generator operation and routine equipment care.",
+      "Discuss foundational generator operation training, routine inspections and daily equipment care.",
     topics: [
       "Generator operating principles",
       "Routine inspections",
@@ -48,7 +47,7 @@ const pathways = [
     number: "02",
     title: "Maintenance & Diagnostics",
     description:
-      "Technical training interests focused on maintenance practices and fault identification.",
+      "Discuss generator maintenance, repair concepts and fault diagnosis training interests.",
     topics: [
       "Preventive maintenance",
       "Generator components",
@@ -63,7 +62,7 @@ const pathways = [
     number: "03",
     title: "Advanced Generator Systems",
     description:
-      "Specialised training interests involving generator electrical and control systems.",
+      "Discuss specialised training interests in generator electrical systems, controllers and automatic transfer switches (ATS).",
     topics: [
       "ATS principles",
       "Alternator principles",
@@ -218,16 +217,15 @@ export function TrainingExperience() {
         <div className="att-container att-hero-layout">
           <div className="att-hero-copy">
             <p className="att-eyebrow" data-reveal="fade" data-reveal-delay="40">
-              ATTESTAR TECHNICAL TRAINING
+              ATTESTAR COMPANY LIMITED / TECHNICAL TRAINING
             </p>
             <h1 id="training-hero-title" data-reveal="up" data-reveal-delay="100">
-              Develop Practical
+              Generator Repair &amp; Maintenance
               <br />
-              <span>Generator Engineering Skills.</span>
+              <span>Training in Rwanda.</span>
             </h1>
             <p className="att-hero-description" data-reveal="up" data-reveal-delay="220">
-              Explore technical training opportunities in generator operation, maintenance and
-              electrical systems. Contact Attestar to discuss training arrangements in Rwanda.
+              Explore generator operation, repair and maintenance training interests with Attestar Company Limited. Contact our team to discuss your training requirements in Rwanda.
             </p>
             <div
               className="att-hero-actions"
@@ -289,11 +287,10 @@ export function TrainingExperience() {
             TRAINING OPPORTUNITIES
           </p>
           <h2 id="training-intro-title" data-reveal="up" data-reveal-delay="70">
-            Explore Our Technical Training Areas.
+            Explore Generator Training Areas.
           </h2>
           <p data-reveal="up" data-reveal-delay="140">
-            Discover training areas relevant to generator operators, technicians and engineering
-            teams.
+            Discover generator operation, maintenance and electrical systems training interests for operators, technicians and engineering teams in Rwanda.
           </p>
           <div className="att-intro-rule" data-reveal="fade" data-reveal-delay="180">
             <i
@@ -319,7 +316,7 @@ export function TrainingExperience() {
               AREAS OF INTEREST
             </p>
             <h2 id="training-pathways-title" data-reveal="up" data-reveal-delay="70">
-              Three ways to begin the conversation.
+              Generator Training Areas of Interest.
             </h2>
             <p data-reveal="up" data-reveal-delay="140">
               These are proposed training interests, not confirmed courses. Discuss your goals and
@@ -399,7 +396,7 @@ export function TrainingExperience() {
                 TRAINING EXPLORER
               </p>
               <h2 id="training-explorer-title" data-reveal="up" data-reveal-delay="70">
-                Choose a technical area.
+                Explore Generator Training Topics.
               </h2>
             </div>
             <p data-reveal="up" data-reveal-delay="140">
@@ -555,7 +552,7 @@ export function TrainingExperience() {
                 WHO IT MAY SUIT
               </p>
               <h2 id="training-audience-title" data-reveal="up" data-reveal-delay="70">
-                Training for Individuals & Technical Teams.
+                Generator Training for Individuals &amp; Technical Teams.
               </h2>
             </div>
             <p data-reveal="up" data-reveal-delay="140">
@@ -605,7 +602,7 @@ export function TrainingExperience() {
               FROM INTEREST TO ARRANGEMENTS
             </p>
             <h2 id="training-process-title" data-reveal="up" data-reveal-delay="70">
-              How to Enquire About Training.
+              How to Enquire About Generator Training.
             </h2>
           </div>
           <div
@@ -680,10 +677,10 @@ export function TrainingExperience() {
         <div className="att-container att-final-cta-inner">
           <div>
             <p className="att-eyebrow" data-reveal="fade">
-              ATTESTAR TECHNICAL TRAINING
+              ATTESTAR COMPANY LIMITED / TECHNICAL TRAINING
             </p>
             <h2 id="training-cta-title" data-reveal="up" data-reveal-delay="70">
-              Ready to Discuss Your Training?
+              Ready to Discuss Generator Training?
             </h2>
             <p data-reveal="up" data-reveal-delay="140">
               Contact Attestar to discuss your technical training interests, experience and
