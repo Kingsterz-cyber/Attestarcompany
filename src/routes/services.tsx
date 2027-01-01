@@ -6,10 +6,10 @@ import "../styles/services-training.css";
 export const Route = createFileRoute("/services")({
   head: () =>
     pageHead(
-      "Generator Technical Services in Rwanda",
-      "Enquire about generator repair, maintenance, electrical systems and troubleshooting in Rwanda. Discuss the equipment, service scope and availability with Attestar.",
+      "Generator Repair & Maintenance Services in Rwanda",
+      "Explore generator repair, maintenance, electrical troubleshooting and technical support in Rwanda. Contact Attestar Company Limited to enquire about generator services.",
       "/services",
-      { breadcrumb: "Generator services" },
+      { breadcrumb: "Generator Services" },
     ),
   component: Services,
 });
