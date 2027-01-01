@@ -16,14 +16,22 @@ import { OrderProvider } from "../components/order-experience";
 import { Header, Footer } from "../components/site-layout";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { jsonLd, legalCompanyName, companyName, businessDescription, publicUrl } from "../lib/site";
+import {
+  jsonLd,
+  legalCompanyName,
+  companyName,
+  businessDescription,
+  publicUrl,
+} from "../lib/site";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">
+          Page not found
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -71,7 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-md border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
           </a>
@@ -89,10 +97,10 @@ export const Route = createRootRouteWithContext<{
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
 
-      // Google Search Console website verification
+      // Google Search Console — Vercel verification
       {
         name: "google-site-verification",
-        content: "_OXkRgcUmitQwMUbt4L5crxYAEYDd2j6O_kLHeFMDn0",
+        content: "2A8vGl-3kJF7HyYuA979B9VpWTmOJ_AgopQVeBCOlIQ",
       },
 
       { name: "author", content: "Attestar" },
@@ -111,8 +119,14 @@ export const Route = createRootRouteWithContext<{
             alternateName: companyName,
             description: businessDescription,
             url: publicUrl("/"),
-            logo: { "@type": "ImageObject", url: publicUrl("/attestar-icon.png") },
-            areaServed: { "@type": "Country", name: "Rwanda" },
+            logo: {
+              "@type": "ImageObject",
+              url: publicUrl("/attestar-icon.png"),
+            },
+            areaServed: {
+              "@type": "Country",
+              name: "Rwanda",
+            },
           },
           {
             "@type": "WebSite",
@@ -122,7 +136,9 @@ export const Route = createRootRouteWithContext<{
             description: businessDescription,
             url: publicUrl("/"),
             inLanguage: "en",
-            publisher: { "@id": `${publicUrl("/")}#organization` },
+            publisher: {
+              "@id": `${publicUrl("/")}#organization`,
+            },
           },
         ],
       }),
@@ -132,9 +148,21 @@ export const Route = createRootRouteWithContext<{
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/attestar-icon.png", type: "image/png", sizes: "48x48" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "icon",
+        href: "/attestar-icon.png",
+        type: "image/png",
+        sizes: "48x48",
+      },
+      {
+        rel: "icon",
+        href: "/favicon.svg",
+        type: "image/svg+xml",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
       {
         rel: "preconnect",
         href: "https://fonts.gstatic.com",
@@ -178,7 +206,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const mainRef = useRef<HTMLElement>(null);
   usePageMotion(pathname, mainRef);
 
