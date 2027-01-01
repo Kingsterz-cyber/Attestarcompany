@@ -14,8 +14,9 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { generalWhatsAppUrl } from "../lib/whatsapp";
+import { useDisclosureMotion, usePanelEntrance, useRevealOnScroll } from "../lib/motion";
 
 type TrainingArea = {
   title: string;
@@ -158,9 +159,25 @@ const trainingFaqs = [
   },
 ];
 
-function ContactLink({ subject, children }: { subject: string; children: React.ReactNode }) {
+function ContactLink({
+  subject,
+  children,
+  panelItem = false,
+  reveal = false,
+}: {
+  subject: string;
+  children: React.ReactNode;
+  panelItem?: boolean;
+  reveal?: boolean;
+}) {
   return (
-    <Link to="/contact" search={{ subject }} className="att-button att-button-primary">
+    <Link
+      to="/contact"
+      search={{ subject }}
+      className="att-button att-button-primary"
+      data-panel-item={panelItem ? "" : undefined}
+      data-reveal={reveal ? "up" : undefined}
+    >
       {children}
       <ArrowUpRight size={17} aria-hidden="true" />
     </Link>
@@ -169,6 +186,11 @@ function ContactLink({ subject, children }: { subject: string; children: React.R
 
 export function TrainingExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useRevealOnScroll(rootRef);
+  usePanelEntrance(panelRef, activeIndex);
+  useDisclosureMotion(rootRef);
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (!["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(event.key))
@@ -191,31 +213,50 @@ export function TrainingExperience() {
   }
 
   return (
-    <div className="att-technical-page training-page">
+    <div className="att-technical-page training-page" ref={rootRef}>
       <section className="att-page-hero" aria-labelledby="training-hero-title">
         <div className="att-container att-hero-layout">
           <div className="att-hero-copy">
-            <p className="att-eyebrow">ATTESTAR TECHNICAL TRAINING</p>
-            <h1 id="training-hero-title">
+            <p className="att-eyebrow" data-reveal="fade" data-reveal-delay="40">
+              ATTESTAR TECHNICAL TRAINING
+            </p>
+            <h1 id="training-hero-title" data-reveal="up" data-reveal-delay="100">
               Develop Practical
               <br />
               <span>Generator Engineering Skills.</span>
             </h1>
-            <p className="att-hero-description">
+            <p className="att-hero-description" data-reveal="up" data-reveal-delay="220">
               Explore technical training opportunities in generator operation, maintenance and
               electrical systems. Contact Attestar to discuss training arrangements in Rwanda.
             </p>
-            <div className="att-hero-actions">
-              <a className="att-button att-button-primary" href="#training-pathways">
+            <div
+              className="att-hero-actions"
+              data-reveal-group
+              data-reveal-stagger="90"
+              data-reveal-base="300"
+            >
+              <a
+                className="att-button att-button-primary"
+                href="#training-pathways"
+                data-reveal="up"
+              >
                 Explore Training Areas <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <ContactLink subject="Technical training enquiry">Enquire About Training</ContactLink>
+              <ContactLink subject="Technical training enquiry" reveal>
+                Enquire About Training
+              </ContactLink>
             </div>
           </div>
           <div className="att-hero-visual" aria-hidden="true">
-            <div className="att-visual-frame">
-              <span className="att-visual-tag">TECHNICAL KNOWLEDGE / RW</span>
-              <div className="att-visual-dial att-visual-dial-training">
+            <div className="att-visual-frame" data-reveal="visual">
+              <span className="att-visual-tag" data-reveal="fade" data-reveal-delay="360">
+                TECHNICAL KNOWLEDGE / RW
+              </span>
+              <div
+                className="att-visual-dial att-visual-dial-training"
+                data-reveal="scale"
+                data-reveal-delay="420"
+              >
                 <span className="att-dial-core">
                   <BookOpen size={35} strokeWidth={1.35} />
                 </span>
@@ -223,7 +264,7 @@ export function TrainingExperience() {
                 <span className="att-dial-mark att-mark-two">FIELD</span>
                 <span className="att-dial-mark att-mark-three">SYSTEMS</span>
               </div>
-              <div className="att-waveform">
+              <div className="att-waveform" data-reveal="fade" data-reveal-delay="520">
                 <i />
                 <i />
                 <i />
@@ -233,7 +274,7 @@ export function TrainingExperience() {
                 <i />
                 <i />
               </div>
-              <div className="att-visual-readout">
+              <div className="att-visual-readout" data-reveal="fade" data-reveal-delay="580">
                 <span>SKILLS / PRACTICE / SYSTEMS</span>
                 <strong>RW / 02</strong>
               </div>
@@ -244,13 +285,24 @@ export function TrainingExperience() {
 
       <section className="att-section-intro" aria-labelledby="training-intro-title">
         <div className="att-container att-centered-intro">
-          <p className="att-eyebrow">TRAINING OPPORTUNITIES</p>
-          <h2 id="training-intro-title">Explore Our Technical Training Areas.</h2>
-          <p>
+          <p className="att-eyebrow" data-reveal="fade">
+            TRAINING OPPORTUNITIES
+          </p>
+          <h2 id="training-intro-title" data-reveal="up" data-reveal-delay="70">
+            Explore Our Technical Training Areas.
+          </h2>
+          <p data-reveal="up" data-reveal-delay="140">
             Discover training areas relevant to generator operators, technicians and engineering
             teams.
           </p>
-          <div className="att-intro-rule">
+          <div className="att-intro-rule" data-reveal="fade" data-reveal-delay="180">
+            <i
+              className="att-intro-line"
+              aria-hidden="true"
+              data-reveal="line"
+              data-reveal-group
+              data-reveal-delay="220"
+            />
             <span />
           </div>
         </div>
@@ -263,28 +315,50 @@ export function TrainingExperience() {
       >
         <div className="att-container">
           <div className="att-centered-intro">
-            <p className="att-eyebrow">AREAS OF INTEREST</p>
-            <h2 id="training-pathways-title">Three ways to begin the conversation.</h2>
-            <p>
+            <p className="att-eyebrow" data-reveal="fade">
+              AREAS OF INTEREST
+            </p>
+            <h2 id="training-pathways-title" data-reveal="up" data-reveal-delay="70">
+              Three ways to begin the conversation.
+            </h2>
+            <p data-reveal="up" data-reveal-delay="140">
               These are proposed training interests, not confirmed courses. Discuss your goals and
               arrangements directly with Attestar.
             </p>
           </div>
-          <div className="att-pathway-timeline" aria-hidden="true">
+          <div
+            className="att-pathway-timeline"
+            aria-hidden="true"
+            data-reveal-group
+            data-reveal-stagger="90"
+          >
+            <i
+              className="att-pathway-line"
+              data-reveal="line"
+              data-reveal-group
+              data-reveal-delay="120"
+            />
             {pathways.map((pathway) => (
-              <span key={pathway.number}>
+              <span key={pathway.number} data-reveal="fade">
                 <i />
                 {pathway.level}
               </span>
             ))}
           </div>
-          <div className="att-pathway-grid">
+          <div
+            className="att-pathway-grid"
+            data-reveal-group
+            data-reveal-stagger="90"
+            data-reveal-base="120"
+          >
             {pathways.map((pathway) => {
               const Icon = pathway.icon;
               return (
                 <article
                   className={`att-pathway-card ${pathway.dark ? "is-dark" : ""}`}
                   key={pathway.number}
+                  data-reveal="up"
+                  data-reveal-icon
                 >
                   <div className="att-pathway-meta">
                     <span>{pathway.level}</span>
@@ -321,10 +395,14 @@ export function TrainingExperience() {
         <div className="att-container">
           <div className="att-section-heading">
             <div>
-              <p className="att-eyebrow">TRAINING EXPLORER</p>
-              <h2 id="training-explorer-title">Choose a technical area.</h2>
+              <p className="att-eyebrow" data-reveal="fade">
+                TRAINING EXPLORER
+              </p>
+              <h2 id="training-explorer-title" data-reveal="up" data-reveal-delay="70">
+                Choose a technical area.
+              </h2>
             </div>
-            <p>
+            <p data-reveal="up" data-reveal-delay="140">
               Tell us what you want to understand better. We can discuss whether it fits your
               training enquiry.
             </p>
@@ -335,6 +413,8 @@ export function TrainingExperience() {
               role="tablist"
               aria-label="Training interest areas"
               aria-orientation="vertical"
+              data-reveal-group
+              data-reveal-stagger="55"
             >
               {trainingAreas.map((area, index) => {
                 const Icon = area.icon;
@@ -350,6 +430,8 @@ export function TrainingExperience() {
                     tabIndex={activeIndex === index ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(event) => moveTab(event, index)}
+                    data-reveal="up"
+                    data-reveal-icon
                   >
                     <span className="att-tab-icon">
                       <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
@@ -363,7 +445,7 @@ export function TrainingExperience() {
                 );
               })}
             </div>
-            <div className="att-explorer-panels">
+            <div className="att-explorer-panels" ref={panelRef}>
               {trainingAreas.map((area, index) => {
                 const Icon = area.icon;
                 return (
@@ -376,22 +458,28 @@ export function TrainingExperience() {
                     tabIndex={0}
                     hidden={activeIndex !== index}
                   >
-                    <div className="att-panel-kicker">
+                    <div className="att-panel-kicker" data-panel-item>
                       <span>AREA {String(index + 1).padStart(2, "0")}</span>
                       <span>TRAINING INTEREST</span>
                     </div>
-                    <div className="att-panel-title-row">
+                    <div className="att-panel-title-row" data-panel-item>
                       <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
                       <h3>{area.title}</h3>
                     </div>
-                    <p className="att-panel-description">{area.description}</p>
-                    <div className="att-panel-divider" />
-                    <h4>Relevant audience</h4>
-                    <p className="att-audience-copy">{area.audience}</p>
-                    <h4 className="att-topics-heading">Topics to discuss</h4>
+                    <p className="att-panel-description" data-panel-item>
+                      {area.description}
+                    </p>
+                    <div className="att-panel-divider" data-panel-item />
+                    <h4 data-panel-item>Relevant audience</h4>
+                    <p className="att-audience-copy" data-panel-item>
+                      {area.audience}
+                    </p>
+                    <h4 className="att-topics-heading" data-panel-item>
+                      Topics to discuss
+                    </h4>
                     <ul className="att-feature-list">
                       {area.topics.map((topic) => (
-                        <li key={topic}>
+                        <li key={topic} data-panel-item>
                           <span>
                             <Check size={14} aria-hidden="true" />
                           </span>
@@ -399,7 +487,7 @@ export function TrainingExperience() {
                         </li>
                       ))}
                     </ul>
-                    <ContactLink subject={`Training interest: ${area.title}`}>
+                    <ContactLink subject={`Training interest: ${area.title}`} panelItem>
                       Enquire About {area.title}
                     </ContactLink>
                   </div>
@@ -407,7 +495,11 @@ export function TrainingExperience() {
               })}
             </div>
           </div>
-          <div className="att-mobile-explorer att-training-mobile-explorer">
+          <div
+            className="att-mobile-explorer att-training-mobile-explorer"
+            data-reveal-group
+            data-reveal-stagger="60"
+          >
             {trainingAreas.map((area, index) => {
               const Icon = area.icon;
               return (
@@ -415,6 +507,8 @@ export function TrainingExperience() {
                   className="att-mobile-accordion att-mobile-accordion-light"
                   name="training-accordion"
                   key={area.title}
+                  data-disclosure
+                  data-reveal="up"
                 >
                   <summary>
                     <span className="att-tab-icon">
@@ -426,7 +520,7 @@ export function TrainingExperience() {
                     </span>
                     <span className="att-mobile-accordion-mark" aria-hidden="true" />
                   </summary>
-                  <div className="att-mobile-accordion-content">
+                  <div className="att-mobile-accordion-content" data-disclosure-panel>
                     <span className="att-mobile-accordion-label">
                       AREA {String(index + 1).padStart(2, "0")} / TRAINING INTEREST
                     </span>
@@ -457,12 +551,18 @@ export function TrainingExperience() {
         <div className="att-container">
           <div className="att-section-heading att-section-heading-light">
             <div>
-              <p className="att-eyebrow">WHO IT MAY SUIT</p>
-              <h2 id="training-audience-title">Training for Individuals & Technical Teams.</h2>
+              <p className="att-eyebrow" data-reveal="fade">
+                WHO IT MAY SUIT
+              </p>
+              <h2 id="training-audience-title" data-reveal="up" data-reveal-delay="70">
+                Training for Individuals & Technical Teams.
+              </h2>
             </div>
-            <p>Share your role and experience so the conversation can start at the right level.</p>
+            <p data-reveal="up" data-reveal-delay="140">
+              Share your role and experience so the conversation can start at the right level.
+            </p>
           </div>
-          <div className="att-audience-grid">
+          <div className="att-audience-grid" data-reveal-group data-reveal-stagger="80">
             {[
               {
                 title: "Generator Operators",
@@ -482,7 +582,12 @@ export function TrainingExperience() {
             ].map((audience) => {
               const Icon = audience.icon;
               return (
-                <article className="att-audience-card" key={audience.title}>
+                <article
+                  className="att-audience-card"
+                  key={audience.title}
+                  data-reveal="up"
+                  data-reveal-icon
+                >
                   <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
                   <h3>{audience.title}</h3>
                   <p>{audience.text}</p>
@@ -496,10 +601,26 @@ export function TrainingExperience() {
       <section className="att-training-info-section" aria-labelledby="training-process-title">
         <div className="att-container">
           <div className="att-centered-intro">
-            <p className="att-eyebrow">FROM INTEREST TO ARRANGEMENTS</p>
-            <h2 id="training-process-title">How to Enquire About Training.</h2>
+            <p className="att-eyebrow" data-reveal="fade">
+              FROM INTEREST TO ARRANGEMENTS
+            </p>
+            <h2 id="training-process-title" data-reveal="up" data-reveal-delay="70">
+              How to Enquire About Training.
+            </h2>
           </div>
-          <div className="att-training-steps">
+          <div
+            className="att-training-steps"
+            data-reveal-group
+            data-reveal-stagger="90"
+            data-reveal-base="120"
+          >
+            <span
+              className="att-training-line"
+              aria-hidden="true"
+              data-reveal="line"
+              data-reveal-group
+              data-reveal-delay="60"
+            />
             {[
               {
                 number: "01",
@@ -517,7 +638,7 @@ export function TrainingExperience() {
                 text: "Contact Attestar to discuss suitable arrangements and availability.",
               },
             ].map((step) => (
-              <article className="att-training-step" key={step.number}>
+              <article className="att-training-step" key={step.number} data-reveal="up">
                 <span>{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -526,17 +647,28 @@ export function TrainingExperience() {
           </div>
           <div className="att-training-faq">
             <div className="att-faq-heading">
-              <p className="att-eyebrow">TRAINING INFORMATION</p>
-              <h3>Questions before you enquire?</h3>
+              <p className="att-eyebrow" data-reveal="fade">
+                TRAINING INFORMATION
+              </p>
+              <h3 data-reveal="up" data-reveal-delay="70">
+                Questions before you enquire?
+              </h3>
             </div>
-            <div className="att-faq-list">
+            <div className="att-faq-list" data-reveal-group data-reveal-stagger="60">
               {trainingFaqs.map((faq) => (
-                <details className="att-faq-item" key={faq.question}>
+                <details
+                  className="att-faq-item"
+                  key={faq.question}
+                  data-disclosure
+                  data-reveal="up"
+                >
                   <summary>
                     {faq.question}
                     <span aria-hidden="true" />
                   </summary>
-                  <p>{faq.answer}</p>
+                  <div className="att-faq-panel" data-disclosure-panel>
+                    <p>{faq.answer}</p>
+                  </div>
                 </details>
               ))}
             </div>
@@ -547,20 +679,32 @@ export function TrainingExperience() {
       <section className="att-final-cta" aria-labelledby="training-cta-title">
         <div className="att-container att-final-cta-inner">
           <div>
-            <p className="att-eyebrow">ATTESTAR TECHNICAL TRAINING</p>
-            <h2 id="training-cta-title">Ready to Discuss Your Training?</h2>
-            <p>
+            <p className="att-eyebrow" data-reveal="fade">
+              ATTESTAR TECHNICAL TRAINING
+            </p>
+            <h2 id="training-cta-title" data-reveal="up" data-reveal-delay="70">
+              Ready to Discuss Your Training?
+            </h2>
+            <p data-reveal="up" data-reveal-delay="140">
               Contact Attestar to discuss your technical training interests, experience and
               available arrangements.
             </p>
           </div>
-          <div className="att-final-actions">
-            <ContactLink subject="Technical training enquiry">Enquire About Training</ContactLink>
+          <div
+            className="att-final-actions"
+            data-reveal-group
+            data-reveal-stagger="90"
+            data-reveal-base="200"
+          >
+            <ContactLink subject="Technical training enquiry" reveal>
+              Enquire About Training
+            </ContactLink>
             <a
               className="att-button att-button-outline"
               href={generalWhatsAppUrl}
               target="_blank"
               rel="noreferrer"
+              data-reveal="up"
             >
               WhatsApp Our Team <MessageCircle size={17} aria-hidden="true" />
             </a>

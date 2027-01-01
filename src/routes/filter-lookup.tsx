@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useIsFetching, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
-import { ArrowUpRight, BadgeCheck, MessageCircle, Search } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, BadgeCheck, MessageCircle, Search, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { PageIntro } from "../components/page-intro";
 import { lookupFilter } from "../lib/filter-lookup.functions";
+import { useRevealOnScroll } from "../lib/motion";
 import { pageHead } from "../lib/site";
 import { whatsappUrl } from "../lib/whatsapp";
 
@@ -60,6 +61,10 @@ function FilterLookup() {
   const [value, setValue] = useState(q);
   const { data } = useSuspenseQuery(lookupQuery(q));
   const hasResults = data.references.length > 0 || data.catalogueMatches.length > 0;
+  const rootRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const fetching = useIsFetching({ queryKey: ["filter-lookup"] }) > 0;
+  useRevealOnScroll(rootRef, q);
 
   return (
     <>
@@ -74,45 +79,75 @@ function FilterLookup() {
         }
         description="Search using a known filter part number. We only show alternatives our team has verified."
       />
-      <section className="section ax-lookup">
+      <section className="section ax-lookup" ref={rootRef}>
         <div className="container ax-lookup-inner">
           <form
             className="ax-filter-form"
             role="search"
+            data-reveal="up"
             onSubmit={(event) => {
               event.preventDefault();
               const next = value.trim();
-              navigate({ to: ".", search: next ? { q: next } : {} });
+              navigate({ to: ".", search: next ? { q: next } : {}, resetScroll: false });
             }}
           >
             <label className="ax-filter-input">
               <Search size={18} aria-hidden="true" />
               <span className="sr-only">Filter part number</span>
               <input
+                ref={inputRef}
                 value={value}
                 maxLength={80}
                 onChange={(event) => setValue(event.target.value)}
                 placeholder="Enter a filter part number, e.g. P555095"
                 autoComplete="off"
               />
+              {value && (
+                <button
+                  type="button"
+                  className="ax-input-clear"
+                  aria-label="Clear filter part number"
+                  onClick={() => {
+                    setValue("");
+                    inputRef.current?.focus();
+                    if (q) navigate({ to: ".", search: {} });
+                  }}
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              )}
             </label>
             <button type="submit" className="ax-btn ax-btn-teal">
               Search Filters
             </button>
           </form>
+          <span
+            className="ax-lookup-progress"
+            data-active={fetching ? "true" : "false"}
+            aria-hidden="true"
+          />
 
           {q && (
-            <div className="ax-lookup-results" aria-live="polite">
-              <p className="ax-lookup-summary">
+            <div
+              className="ax-lookup-results"
+              aria-live="polite"
+              data-reveal-group
+              data-reveal-stagger="55"
+            >
+              <p className="ax-lookup-summary" data-reveal="fade">
                 Results for <strong className="numeric">{q}</strong>
               </p>
 
-              {data.error && <p className="form-error">{data.error}</p>}
+              {data.error && (
+                <p className="form-error" data-reveal="up">
+                  {data.error}
+                </p>
+              )}
 
               {data.references.length > 0 && (
-                <div className="ax-ref-list">
+                <div className="ax-ref-list" data-reveal-group data-reveal-stagger="60">
                   {data.references.map((ref) => (
-                    <article className="ax-ref-card" key={ref.id}>
+                    <article className="ax-ref-card" key={ref.id} data-reveal="up">
                       <div>
                         <span className="ax-label">Searched part</span>
                         <strong className="numeric">{ref.partNumber}</strong>
@@ -136,7 +171,7 @@ function FilterLookup() {
               )}
 
               {data.catalogueMatches.length > 0 && (
-                <div className="ax-catalogue-match">
+                <div className="ax-catalogue-match" data-reveal="up">
                   <span className="ax-label">In our catalogue</span>
                   {data.catalogueMatches.map((p) => (
                     <Link key={p.id} to="/products/$id" params={{ id: p.id }} className="text-link">
@@ -148,7 +183,7 @@ function FilterLookup() {
               )}
 
               {!hasResults && !data.error && (
-                <div className="ax-no-match">
+                <div className="ax-no-match" data-reveal="up">
                   <h2>No verified match yet.</h2>
                   <p>
                     We don’t have a verified alternative for this part number. Send it to our team
@@ -157,7 +192,7 @@ function FilterLookup() {
                 </div>
               )}
 
-              <div className="ax-lookup-help">
+              <div className="ax-lookup-help" data-reveal="fade">
                 <a
                   className="ax-btn ax-btn-teal"
                   href={whatsappUrl(

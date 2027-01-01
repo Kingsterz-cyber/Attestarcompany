@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X, ArrowRight, Zap } from "lucide-react";
 import { companyName, companyDescriptor } from "../lib/site";
 import { generalWhatsAppUrl, whatsappDisplay } from "../lib/whatsapp";
+import { MOTION, prefersReducedMotion, useRevealOnScroll } from "../lib/motion";
 
 import { OrderButton } from "./order-experience";
 
@@ -41,6 +42,120 @@ export function Brand() {
   );
 }
 
+function isNavActive(to: string, path: string) {
+  return (
+    path === to ||
+    (to === "/products" && (path.startsWith("/products/") || path === "/filter-lookup"))
+  );
+}
+
+/**
+ * Mobile navigation is kept mounted just long enough to play its exit motion.
+ * The header's scroll state and layout are untouched.
+ */
+function MobileNavigation({
+  open,
+  path,
+  onNavigate,
+}: {
+  open: boolean;
+  path: string;
+  onNavigate: () => void;
+}) {
+  const navRef = useRef<HTMLElement>(null);
+  const [mounted, setMounted] = useState(open);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || open === wasOpen.current) return;
+    wasOpen.current = open;
+    const links = Array.from(nav.querySelectorAll<HTMLElement>(":scope > a"));
+
+    if (prefersReducedMotion() || typeof nav.animate !== "function") {
+      if (!open) setMounted(false);
+      return;
+    }
+
+    if (open) {
+      nav.animate(
+        [
+          { opacity: 0, transform: "translate3d(0, -8px, 0) scale(0.985)" },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+        ],
+        { duration: 240, easing: MOTION.ease, fill: "backwards" },
+      );
+      links.forEach((link, index) => {
+        link.animate(
+          [
+            { opacity: 0, transform: "translate3d(-10px, 0, 0)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          ],
+          {
+            duration: 300,
+            delay: 60 + Math.min(index, 8) * 50,
+            easing: MOTION.ease,
+            fill: "backwards",
+          },
+        );
+      });
+      return;
+    }
+
+    const exit = nav.animate(
+      [
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        { opacity: 0, transform: "translate3d(0, -6px, 0)" },
+      ],
+      { duration: 180, easing: MOTION.ease, fill: "forwards" },
+    );
+    exit.onfinish = () => setMounted(false);
+    return () => exit.cancel();
+  }, [open]);
+
+  if (!open && !mounted) return null;
+
+  return (
+    <nav
+      ref={navRef}
+      id="mobile-navigation"
+      className="mobile-nav"
+      data-state={open ? "open" : "closed"}
+      aria-label="Mobile navigation"
+      aria-hidden={!open}
+      inert={!open}
+    >
+      {navigation.map((n) => (
+        <Link
+          key={n.label}
+          to={n.to}
+          className={isNavActive(n.to, path) ? "active" : ""}
+          activeOptions={{ exact: n.to === "/" }}
+          onClick={onNavigate}
+        >
+          {n.label}
+          <ArrowUpRight size={16} />
+        </Link>
+      ))}
+      <Link
+        to="/"
+        hash="contact"
+        className="button primary mobile-quote-action"
+        onClick={onNavigate}
+      >
+        <span>Request a Quote</span>
+        <span className="header-quote-icon" aria-hidden="true">
+          <ArrowUpRight size={15} />
+        </span>
+      </Link>
+    </nav>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -63,10 +178,19 @@ export function Header() {
     };
   }, [open]);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
+    // Visual state only: reading the scroll offset and toggling a class never moves the page.
+    const update = () => {
+      const next = window.scrollY > 24;
+      setScrolled((current) => (current === next ? current : next));
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    // Re-sync after reload restoration and bfcache restores, which can change scrollY silently.
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("pageshow", update);
+    };
   }, []);
 
   return (
@@ -82,16 +206,11 @@ export function Header() {
             <Link
               key={n.label}
               to={n.to}
-              className={
-                path === n.to ||
-                (n.to === "/products" &&
-                  (path.startsWith("/products/") || path === "/filter-lookup"))
-                  ? "active"
-                  : ""
-              }
+              className={isNavActive(n.to, path) ? "active" : ""}
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
+              <span className="nav-underline" aria-hidden="true" />
             </Link>
           ))}
         </nav>
@@ -124,49 +243,36 @@ export function Header() {
           </span>
         )}
       </div>
-      {open && (
-        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {navigation.map((n) => (
-            <Link
-              key={n.label}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              onClick={() => setOpen(false)}
-            >
-              {n.label}
-              <ArrowUpRight size={16} />
-            </Link>
-          ))}
-          <Link
-            to="/"
-            hash="contact"
-            className="button primary mobile-quote-action"
-            onClick={() => setOpen(false)}
-          >
-            <span>Request a Quote</span>
-            <span className="header-quote-icon" aria-hidden="true">
-              <ArrowUpRight size={15} />
-            </span>
-          </Link>
-        </nav>
-      )}
+      <MobileNavigation open={open} path={path} onNavigate={() => setOpen(false)} />
     </header>
   );
 }
 
 export function ClosingCTA() {
+  const ref = useRef<HTMLElement>(null);
+  useRevealOnScroll(ref);
   return (
-    <section className="closing-cta">
+    <section className="closing-cta" ref={ref}>
       <div className="container closing-inner">
         <div>
-          <span className="eyebrow gold">LET'S TALK POWER</span>
-          <h2>
+          <span className="eyebrow gold" data-reveal="fade">
+            LET'S TALK POWER
+          </span>
+          <h2 data-reveal="up" data-reveal-delay="70">
             Every power challenge.
             <br />A practical way forward.
           </h2>
-          <p>Parts, technical services or practical training. Let’s find your solution.</p>
+          <p data-reveal="up" data-reveal-delay="140">
+            Parts, technical services or practical training. Let’s find your solution.
+          </p>
         </div>
-        <Link to="/" hash="contact" className="button primary">
+        <Link
+          to="/"
+          hash="contact"
+          className="button primary"
+          data-reveal="up"
+          data-reveal-delay="210"
+        >
           Contact Our Team <ArrowUpRight size={18} />
         </Link>
       </div>
@@ -175,11 +281,13 @@ export function ClosingCTA() {
 }
 
 export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+  useRevealOnScroll(ref);
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" ref={ref}>
       <div className="container">
-        <div className="footer-grid">
-          <div>
+        <div className="footer-grid" data-reveal-group data-reveal-stagger="80">
+          <div data-reveal="up">
             <Link to="/">
               <Brand />
             </Link>
@@ -191,7 +299,7 @@ export function Footer() {
               Knowledge that powers progress.
             </p>
           </div>
-          <div>
+          <div data-reveal="up">
             <h3>Explore</h3>
             {footerNavigation.map((n) => (
               <Link key={n.label} to={n.to}>
@@ -199,7 +307,7 @@ export function Footer() {
               </Link>
             ))}
           </div>
-          <div>
+          <div data-reveal="up">
             <h3>Our expertise</h3>
             <Link to="/" hash="services">
               Generator maintenance
@@ -214,7 +322,7 @@ export function Footer() {
               Technical training
             </Link>
           </div>
-          <div>
+          <div data-reveal="up">
             <h3>Start a conversation</h3>
             <p>
               Tell us about your power system
@@ -234,7 +342,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div className="footer-bottom">
+        <div className="footer-bottom" data-reveal="fade" data-reveal-delay="140">
           <span>
             © {new Date().getFullYear()} {companyName}. All rights reserved.
           </span>

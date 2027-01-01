@@ -422,7 +422,7 @@ suppliedProducts.push(
 const pricingById: Record<string, NonNullable<Product["pricing"]>> = {
   "hiro-hp22800s": { unitPrice: 1850000, unit: "generator", status: "demo" },
   "hiro-hp19800s": { unitPrice: 1250000, unit: "generator", status: "demo" },
-  "perkins-20kva": { unitPrice: 8500000, unit: "generator", status: "demo" },
+  "perkins-20kva": { unitPrice: 16000000, unit: "generator", status: "demo" },
   "part-00": { unitPrice: 45000, unit: "filter", status: "indicative" },
   "part-01": { unitPrice: 22000, unit: "filter", status: "demo" },
   "part-03": { unitPrice: 12000, unit: "filter", status: "demo" },

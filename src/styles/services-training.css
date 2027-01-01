@@ -115,11 +115,19 @@
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition:
+    color 260ms ease,
+    background-color 260ms ease,
+    border-color 260ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .att-button:hover {
   transform: translateY(-2px);
+}
+
+.att-button:active {
+  transform: translateY(0) scale(0.975);
 }
 
 .att-button:focus-visible,
@@ -170,7 +178,6 @@
   background-color: var(--att-charcoal);
   background-image: linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
   background-size: 30px 30px;
-  animation: att-rise-in 650ms both ease-out;
 }
 
 .att-visual-frame::before,
@@ -420,7 +427,10 @@
   background: oklch(0.26 0.016 252);
   cursor: pointer;
   text-align: left;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .att-explorer-tab:hover { transform: translateX(2px); border-color: oklch(0.72 0.11 194 / 45%); }
@@ -456,7 +466,6 @@
   min-height: 100%;
   padding: 34px 38px 38px;
   color: var(--att-white);
-  animation: att-panel-in 260ms ease both;
 }
 
 .att-explorer-panel[hidden] { display: none; }
@@ -605,7 +614,10 @@
   border: 1px solid var(--att-line-light);
   border-radius: 7px;
   background: oklch(1 0 0 / 35%);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .att-coverage-card:hover,
@@ -650,7 +662,8 @@
 .att-faq-item summary::-webkit-details-marker { display: none; }
 .att-faq-item summary::after { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; color: var(--att-teal); border: 1px solid var(--att-line-light); border-radius: 50%; content: "+"; font-size: 17px; font-weight: 400; }
 .att-faq-item[open] summary::after { content: "−"; }
-.att-faq-item > p { max-width: 680px; padding: 0 40px 18px 0; margin: 0; color: oklch(0.39 0.016 250); font-size: 13px; line-height: 1.7; animation: att-panel-in 180ms ease both; }
+.att-faq-panel { overflow: hidden; }
+.att-faq-panel > p { max-width: 680px; padding: 0 40px 18px 0; margin: 0; color: oklch(0.39 0.016 250); font-size: 13px; line-height: 1.7; }
 
 .att-final-cta { position: relative; padding: 76px 0 82px; overflow: hidden; background-color: var(--att-ink); }
 .att-final-cta::before { position: absolute; inset: 0; background-image: linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px), linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px); background-size: 44px 44px; content: ""; opacity: 0.34; pointer-events: none; }
@@ -675,7 +688,10 @@
   border: 1px solid var(--att-line-light);
   border-radius: 7px;
   background: oklch(1 0 0 / 45%);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .att-pathway-card:hover { border-color: var(--att-teal); box-shadow: 0 12px 26px oklch(0.23 0.012 255 / 8%); }
@@ -715,7 +731,7 @@
 
 .att-audience-section { padding: 82px 0 90px; background-color: var(--att-charcoal); }
 .att-audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-.att-audience-card { min-height: 210px; padding: 25px; border: 1px solid var(--att-line-dark); border-radius: 7px; background: oklch(1 0 0 / 3%); transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.att-audience-card { min-height: 210px; padding: 25px; border: 1px solid var(--att-line-dark); border-radius: 7px; background: oklch(1 0 0 / 3%); transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease; }
 .att-audience-card:hover { border-color: oklch(0.72 0.11 194 / 58%); background: oklch(1 0 0 / 5%); }
 .att-audience-card > svg { margin-bottom: 22px; color: var(--att-teal-light); }
 .att-audience-card h3 { margin: 0 0 10px; color: var(--att-white); font-size: 19px; font-weight: 700; }
@@ -732,9 +748,53 @@
 .att-training-faq { display: grid; grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr); gap: 70px; padding-top: 48px; }
 .att-training-faq .att-faq-heading h3 { max-width: 330px; font-size: 30px; }
 
-@keyframes att-rise-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Progressive connector lines: real elements so the reveal system can draw them
+   left-to-right when the section enters the viewport (never a looping line). */
+.att-intro-rule i.att-intro-line {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--att-teal);
+  opacity: 0.55;
+  transform-origin: left center;
+}
+.att-timeline-track::before,
+.att-pathway-timeline::before,
+.att-process-grid::before,
+.att-training-steps::before { content: none; }
+.att-timeline-line,
+.att-pathway-line,
+.att-process-line,
+.att-training-line {
+  position: absolute;
+  top: 9px;
+  right: 16.66%;
+  left: 16.66%;
+  height: 1px;
+  background: var(--att-teal);
+  opacity: 0.55;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.att-process-line { top: 23px; background: oklch(0.72 0.11 194 / 60%); }
+.att-training-line { top: 22px; }
+
+.att-faq-item summary::after { transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease; }
+@media (hover: hover) {
+  .att-faq-item summary:hover::after { border-color: var(--att-teal); color: var(--att-teal); }
+  .att-explorer-tab:hover .att-tab-icon { background: oklch(1 0 0 / 10%); }
+  .att-explorer-light .att-explorer-tab:hover .att-tab-icon { background: oklch(0.23 0.012 255 / 6%); }
+  .att-coverage-card:hover .att-card-number svg,
+  .att-pathway-card:hover .att-pathway-icon,
+  .att-audience-card:hover > svg { transform: translateY(-2px) scale(1.06); }
+}
+.att-explorer-tab.is-active .att-tab-indicator { animation: att-indicator-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.att-explorer-tab .att-tab-indicator { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease; }
+.att-explorer-tab.is-active .att-tab-icon { transform: scale(1.04); }
+
+@keyframes att-indicator-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes att-hero-copy-in {
@@ -791,7 +851,7 @@
   .att-mobile-accordion-mark { display: grid; width: 24px; height: 24px; place-items: center; color: var(--att-teal-light); border: 1px solid var(--att-line-dark); border-radius: 50%; }
   .att-mobile-accordion-mark::before { content: "+"; font-size: 17px; line-height: 1; }
   .att-mobile-accordion[open] .att-mobile-accordion-mark::before { content: "−"; }
-  .att-mobile-accordion-content { padding: 2px 15px 19px; color: var(--att-white); animation: att-panel-in 180ms ease both; }
+  .att-mobile-accordion-content { padding: 2px 15px 19px; color: var(--att-white); }
   .att-mobile-accordion-label { display: block; margin: 0 0 11px; color: var(--att-teal-light); font-family: var(--font-numeric); font-size: 9px; font-weight: 700; }
   .att-mobile-accordion-content > p { margin: 0 0 16px; color: oklch(0.83 0.01 250); font-size: 13px; line-height: 1.65; }
   .att-mobile-accordion-content h4 { margin: 17px 0 10px; color: var(--att-white); font-size: 14px; font-weight: 700; }
@@ -859,30 +919,28 @@
   .att-faq-item summary { min-height: 58px; font-size: 13px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .att-hero-copy { animation: att-hero-copy-in 720ms 80ms cubic-bezier(.22,1,.36,1) both; }
-  .att-hero-visual { animation: att-hero-visual-in 820ms 180ms cubic-bezier(.22,1,.36,1) both; }
-  .att-page-hero h1 { animation: att-hero-copy-in 760ms 140ms cubic-bezier(.22,1,.36,1) both; }
-  .att-hero-actions { animation: att-hero-copy-in 620ms 280ms cubic-bezier(.22,1,.36,1) both; }
-  .att-explorer-tab,
-  .att-pathway-card,
-  .att-coverage-card,
-  .att-audience-card,
-  .att-process-step,
-  .att-training-step,
-  .att-faq-item { transition: transform 280ms cubic-bezier(.2,.8,.2,1), border-color 220ms ease, box-shadow 280ms ease, background-color 220ms ease; }
-  .att-explorer-tab:hover,
+@media (hover: hover) {
+  .att-explorer-tab:hover { transform: translateX(2px); }
   .att-pathway-card:hover,
   .att-coverage-card:hover,
   .att-audience-card:hover,
-  .att-process-step:hover,
   .att-training-step:hover { transform: translateY(-4px); }
-  .att-explorer-tab:active { transform: translateX(1px) scale(.995); }
-  .att-faq-item summary::after { transition: transform 220ms cubic-bezier(.2,.8,.2,1), color 220ms ease, border-color 220ms ease; }
-  .att-faq-item[open] summary::after { transform: rotate(180deg); }
-  .att-mobile-accordion-mark { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
-  .att-mobile-accordion[open] .att-mobile-accordion-mark { transform: rotate(45deg); }
 }
+.att-explorer-tab { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, border-color 220ms ease; }
+.att-explorer-tab:active { transform: scale(0.995); }
+.att-faq-item summary::after { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease, border-color 220ms ease; }
+.att-faq-item[open] summary::after { transform: rotate(180deg); }
+.att-mobile-accordion-mark { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.att-mobile-accordion[open] .att-mobile-accordion-mark { transform: rotate(45deg); }
+
+/* Connector lines sit vertically on narrow screens; keep the static CSS line there. */
+@media (max-width: 740px) {
+  .att-process-grid::before,
+  .att-training-steps::before { content: ""; }
+  .att-process-line,
+  .att-training-line { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .att-technical-page *,
   .att-technical-page *::before,
@@ -892,4 +950,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .att-explorer-tab:hover,
+  .att-pathway-card:hover,
+  .att-coverage-card:hover,
+  .att-audience-card:hover,
+  .att-training-step:hover { transform: none !important; }
 }
