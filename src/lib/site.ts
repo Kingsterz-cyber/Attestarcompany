@@ -68,6 +68,10 @@ export function canonicalPath(path: string): string {
 }
 
 export function publicUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+
   return `${productionOrigin}${canonicalPath(path)}`;
 }
 
